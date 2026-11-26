@@ -62,10 +62,10 @@ export default function ContactUsPage() {
       </section>
 
       {/* Main Content Area */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16 animate-fade-in-up">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Left Column: Direct Contact Details & Timings */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-5 space-y-8 animate-fade-in-up delay-100">
             <div className="space-y-3">
               <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider">
                 Direct Channels
@@ -172,7 +172,7 @@ export default function ContactUsPage() {
           </div>
 
           {/* Right Column: Contact Message Form */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 animate-fade-in-up delay-200">
             <div className="bg-white border border-[#E5E5E5] rounded-2xl shadow-lg p-6 sm:p-10">
               <div className="mb-6 pb-4 border-b border-gray-100">
                 <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider">
@@ -321,7 +321,7 @@ export default function ContactUsPage() {
         </div>
 
         {/* Google Map Section (Document 04, Page 24) */}
-        <div className="space-y-4">
+        <div className="space-y-4 animate-fade-in-up delay-300">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div>
               <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider">

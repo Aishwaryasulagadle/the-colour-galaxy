@@ -42,20 +42,49 @@ export default function AutomotiveRefinishPage() {
       </section>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-2">
-            <h3 className="font-bold text-sm text-[#111111]">Body Fillers & Putties</h3>
-            <p className="text-xs text-gray-600">Soft-spreading, pinhole-resistant polyester body fillers for deep dent leveling and fine contouring.</p>
+        {/* Architectural Technical Spec Matrix (No cards, no borders, no bullet lists) */}
+        <section className="relative">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+            {/* Feature 01 */}
+            <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+                01 · Leveling
+              </span>
+              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+                Body Fillers & Putties
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed font-light">
+                Soft-spreading, pinhole-resistant polyester body fillers for deep dent leveling and fine contouring.
+              </p>
+            </div>
+
+            {/* Feature 02 */}
+            <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+                02 · Substrate Bond
+              </span>
+              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+                Plastic Adhesion Promoters
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed font-light">
+                Specialized 1K primers providing permanent bond adhesion on automotive bumpers and trim plastics.
+              </p>
+            </div>
+
+            {/* Feature 03 */}
+            <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+                03 · Viscosity & Flow
+              </span>
+              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+                Specialized 2K Thinners
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed font-light">
+                Slow, medium, and fast reactive thinners engineered to prevent solvent boiling and orange peel.
+              </p>
+            </div>
           </div>
-          <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-2">
-            <h3 className="font-bold text-sm text-[#111111]">Plastic Adhesion Promoters</h3>
-            <p className="text-xs text-gray-600">Specialized 1K primers providing permanent bond adhesion on automotive bumpers and trim plastics.</p>
-          </div>
-          <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-2">
-            <h3 className="font-bold text-sm text-[#111111]">Specialized 2K Thinners</h3>
-            <p className="text-xs text-gray-600">Slow, medium, and fast reactive thinners engineered to prevent solvent boiling and orange peel.</p>
-          </div>
-        </div>
+        </section>
 
         <div>
           <h2 className="text-xl font-extrabold text-[#111111] mb-6">Refinish Products</h2>

@@ -115,3 +115,92 @@ body {
 .animate-wa-float {
   animation: wa-bounce 3s ease-in-out infinite, wa-ripple 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* Brand Transition & Reveal Keyframes */
+@keyframes brand-splash-fade {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  75% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes brand-logo-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(12px);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.04) translateY(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96) translateY(-10px);
+  }
+}
+
+@keyframes brand-page-content-reveal {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-brand-splash {
+  animation: brand-splash-fade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-brand-logo-pop {
+  animation: brand-logo-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-brand-content {
+  animation: brand-page-content-reveal 0.4s ease-out 0.65s both;
+}
+
+/* Contact Page Entry Animation: Bottom to Top (Fade in Up) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-150 {
+  animation-delay: 150ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+

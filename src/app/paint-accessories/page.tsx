@@ -46,15 +46,41 @@ export default function PaintAccessoriesPage() {
         </div>
       </section>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full space-y-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {accessories.map((item, idx) => (
-            <div key={idx} className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-2">
-              <h3 className="font-bold text-sm text-[#111111]">{item.title}</h3>
-              <p className="text-xs text-gray-600 leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
-        </div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full space-y-16">
+        {/* Architectural Technical Spec Matrix (No cards, no borders, no bullet lists) */}
+        <section className="relative">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+            {accessories.slice(0, 3).map((item, idx) => (
+              <div key={idx} className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+                  {`0${idx + 1} · Consumable`}
+                </span>
+                <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-gray-600 leading-relaxed font-light">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200 pt-10 border-t border-gray-200 mt-10">
+            {accessories.slice(3, 6).map((item, idx) => (
+              <div key={idx} className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+                  {`0${idx + 4} · Consumable`}
+                </span>
+                <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-gray-600 leading-relaxed font-light">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <div className="p-8 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#C5A04A]">
           <div>

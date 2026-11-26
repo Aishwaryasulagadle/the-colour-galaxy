@@ -41,21 +41,50 @@ export default function AutomotivePaintsPage() {
         </div>
       </section>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-2">
-            <h3 className="font-bold text-sm text-[#111111]">High Solids Clearcoats</h3>
-            <p className="text-xs text-gray-600">Exceptional DOI (Distinction of Image), UV protection, and mirror finish scratch resistance.</p>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full space-y-16">
+        {/* Architectural Technical Spec Matrix (No cards, no borders, no bullet lists) */}
+        <section className="relative">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200">
+            {/* Feature 01 */}
+            <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+                01 · Clearcoat
+              </span>
+              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+                High Solids Clearcoats
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed font-light">
+                Exceptional DOI (Distinction of Image), UV protection, and mirror finish scratch resistance.
+              </p>
+            </div>
+
+            {/* Feature 02 */}
+            <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+                02 · Formulation
+              </span>
+              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+                OEM Basecoats
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed font-light">
+                Metallic, pearl, and solid formulations matching Maruti, Hyundai, Tata, Mahindra, and luxury imports.
+              </p>
+            </div>
+
+            {/* Feature 03 */}
+            <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+                03 · Undercoat
+              </span>
+              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+                High-Build Surfacers
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed font-light">
+                Quick-drying 4:1 acrylic primers with smooth sandability and zero pinhole shrinkage.
+              </p>
+            </div>
           </div>
-          <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-2">
-            <h3 className="font-bold text-sm text-[#111111]">OEM Basecoats</h3>
-            <p className="text-xs text-gray-600">Metallic, pearl, and solid formulations matching Maruti, Hyundai, Tata, Mahindra, and luxury imports.</p>
-          </div>
-          <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-2">
-            <h3 className="font-bold text-sm text-[#111111]">High-Build Surfacers</h3>
-            <p className="text-xs text-gray-600">Quick-drying 4:1 acrylic primers with smooth sandability and zero pinhole shrinkage.</p>
-          </div>
-        </div>
+        </section>
 
         <div>
           <div className="flex justify-between items-center mb-6">

@@ -158,21 +158,22 @@ export default function HomePage() {
               <Link
                 key={brand.slug}
                 href={`/brands/${brand.slug}`}
-                className="p-5 rounded-2xl bg-white shadow-sm hover:shadow-xl transition-all duration-300 text-center flex flex-col justify-between items-center group h-36"
+                className="p-5 rounded-2xl bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 active:scale-95 transition-all duration-300 text-center flex flex-col justify-between items-center group h-36 border border-transparent hover:border-[#C5A04A]/30 cursor-pointer"
               >
-                <div className="w-full h-16 relative flex items-center justify-center p-2 group-hover:scale-105 transition-transform">
+                <div className="w-full h-16 relative flex items-center justify-center p-2 group-hover:scale-110 transition-transform duration-300">
                   <Image
                     src={brand.logo}
                     alt={`${brand.name} Official Logo`}
                     width={130}
                     height={50}
-                    className="object-contain max-h-12 w-auto"
+                    className="object-contain max-h-12 w-auto transition-transform duration-300"
                   />
                 </div>
-                <div className="w-full pt-2 border-t border-gray-100">
+                <div className="w-full pt-2 border-t border-gray-100 flex items-center justify-center gap-1">
                   <h3 className="font-bold text-xs text-[#111111] group-hover:text-[#A88432] transition truncate">
                     {brand.name}
                   </h3>
+                  <ArrowRight className="w-3 h-3 text-[#C5A04A] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                 </div>
               </Link>
             ))}

@@ -225,58 +225,98 @@ export default function AboutUsPage() {
             </Link>
           </div>
 
-          {/* Connected Multicolour Flow Timeline */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
-            {/* Step 1: Automobile Body Shops */}
-            <div className="relative group p-6 rounded-lg bg-gradient-to-b from-blue-50/60 to-white border-t-4 border-blue-600 shadow-sm hover:shadow-md transition">
-              <div className="w-10 h-10 rounded-md bg-blue-600 text-white flex items-center justify-center font-bold text-sm mb-4 shadow">
-                01
+          {/* Clean Modern Sector Rows (No Icons, No Cards, No Borders, No Mouse Hover Effects) */}
+          <div className="divide-y divide-gray-100">
+            {/* Sector 1: Automobile Body Shops */}
+            <div className="py-7 flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+              <div className="flex items-baseline gap-4 md:w-1/3 shrink-0">
+                <span className="font-mono text-sm font-semibold text-gray-400">
+                  01
+                </span>
+                <h3 className="text-lg font-bold text-[#111111]">
+                  Automobile Body Shops
+                </h3>
               </div>
-              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-blue-600 transition">
-                Automobile Body Shops
-              </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed md:w-1/2">
                 OEM paint supplies, high-build surfacers, quick-dry putties, and scratch-resistant clears for accident repairs and full restorations.
               </p>
+              <div className="md:w-1/6 md:text-right shrink-0">
+                <Link
+                  href="/industries-we-serve#automotive-body-shops"
+                  className="text-xs font-semibold text-[#111111] hover:text-[#C5A04A] inline-flex items-center gap-1.5"
+                >
+                  Learn more <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
 
-            {/* Step 2: Industrial Fabricators */}
-            <div className="relative group p-6 rounded-lg bg-gradient-to-b from-amber-50/60 to-white border-t-4 border-[#C5A04A] shadow-sm hover:shadow-md transition">
-              <div className="w-10 h-10 rounded-md bg-[#C5A04A] text-black flex items-center justify-center font-bold text-sm mb-4 shadow">
-                02
+            {/* Sector 2: Industrial Fabricators */}
+            <div className="py-7 flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+              <div className="flex items-baseline gap-4 md:w-1/3 shrink-0">
+                <span className="font-mono text-sm font-semibold text-gray-400">
+                  02
+                </span>
+                <h3 className="text-lg font-bold text-[#111111]">
+                  Industrial Fabricators
+                </h3>
               </div>
-              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-[#C5A04A] transition">
-                Industrial Fabricators
-              </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed md:w-1/2">
                 High-performance epoxy and polyurethane primers for pipelines, manufacturing machinery, structural steel, and plant assets.
               </p>
+              <div className="md:w-1/6 md:text-right shrink-0">
+                <Link
+                  href="/industries-we-serve#industrial-coatings"
+                  className="text-xs font-semibold text-[#111111] hover:text-[#C5A04A] inline-flex items-center gap-1.5"
+                >
+                  Learn more <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
 
-            {/* Step 3: Detailing Studios */}
-            <div className="relative group p-6 rounded-lg bg-gradient-to-b from-purple-50/60 to-white border-t-4 border-purple-600 shadow-sm hover:shadow-md transition">
-              <div className="w-10 h-10 rounded-md bg-purple-600 text-white flex items-center justify-center font-bold text-sm mb-4 shadow">
-                03
+            {/* Sector 3: Detailing Studios */}
+            <div className="py-7 flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+              <div className="flex items-baseline gap-4 md:w-1/3 shrink-0">
+                <span className="font-mono text-sm font-semibold text-gray-400">
+                  03
+                </span>
+                <h3 className="text-lg font-bold text-[#111111]">
+                  Detailing Studios
+                </h3>
               </div>
-              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-purple-600 transition">
-                Detailing Studios
-              </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed md:w-1/2">
                 Professional 3M compounding liquids, polishing pads, microfinishing abrasives, and high-gloss paint protection accessories.
               </p>
+              <div className="md:w-1/6 md:text-right shrink-0">
+                <Link
+                  href="/industries-we-serve#detailing-studios"
+                  className="text-xs font-semibold text-[#111111] hover:text-[#C5A04A] inline-flex items-center gap-1.5"
+                >
+                  Learn more <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
 
-            {/* Step 4: Fleet & Commercial Paint Shops */}
-            <div className="relative group p-6 rounded-lg bg-gradient-to-b from-emerald-50/60 to-white border-t-4 border-emerald-600 shadow-sm hover:shadow-md transition">
-              <div className="w-10 h-10 rounded-md bg-emerald-600 text-white flex items-center justify-center font-bold text-sm mb-4 shadow">
-                04
+            {/* Sector 4: Commercial Fleet Operators */}
+            <div className="py-7 flex flex-col md:flex-row md:items-baseline justify-between gap-4">
+              <div className="flex items-baseline gap-4 md:w-1/3 shrink-0">
+                <span className="font-mono text-sm font-semibold text-gray-400">
+                  04
+                </span>
+                <h3 className="text-lg font-bold text-[#111111]">
+                  Commercial Fleet Operators
+                </h3>
               </div>
-              <h3 className="font-bold text-base text-[#111111] mb-2 group-hover:text-emerald-600 transition">
-                Commercial Fleet Operators
-              </h3>
-              <p className="text-xs text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed md:w-1/2">
                 Durable polyurethane topcoats, weathering-resistant primers, and fast-turnaround batch supply for buses, trucks, and fleets.
               </p>
+              <div className="md:w-1/6 md:text-right shrink-0">
+                <Link
+                  href="/industries-we-serve#commercial-fleets"
+                  className="text-xs font-semibold text-[#111111] hover:text-[#C5A04A] inline-flex items-center gap-1.5"
+                >
+                  Learn more <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
