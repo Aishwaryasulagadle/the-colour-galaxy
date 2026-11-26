@@ -1,0 +1,74 @@
+import Link from "next/link";
+import { ChevronRight, ArrowRight, CheckCircle2 } from "lucide-react";
+import { TopContactBar } from "@/components/layout/TopContactBar";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
+
+export const metadata = {
+  title: "Paint Accessories & Allied Consumables | The Colour Galaxy | Pune",
+  description: "Masking tapes, paint strainers, mixing cups, spray gun accessories, and surface cleaners in Pune.",
+};
+
+export default function PaintAccessoriesPage() {
+  const accessories = [
+    { title: "High-Temperature Masking Tapes", desc: "Automotive automotive crepe tapes resistant to 120°C booth bake cycles with clean peel and zero adhesive residue." },
+    { title: "Graduated Mixing Cups & Sticks", desc: "Solvent-resistant PP cups calibrated with 2:1, 4:1, and 5:1 volume scales for error-free hardener mixing." },
+    { title: "Nylon Mesh Paint Strainers", desc: "Fine 125 & 190 micron cone strainers removing micro dust and agglomerations before gun filling." },
+    { title: "Anti-Static Tack Rags", desc: "Tacky lint-free cloth picking up airborne dust particles and sanding residues prior to basecoat spraying." },
+    { title: "Booth Protection Films", desc: "Electrostatic cling masking sheeting with paint absorption coating to prevent overspray flaking." },
+    { title: "Degreasers & Wax Removers", desc: "Fast-evaporating solvent and waterborne cleaners eliminating silicones, road grime, and fingerprint grease." }
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+      <TopContactBar />
+      <Header />
+
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+        <div className="max-w-7xl mx-auto space-y-4">
+          <div className="flex items-center gap-2 text-xs text-gray-400">
+            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <Link href="/products" className="hover:text-[#C5A04A] transition">Products</Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <span className="text-[#C5A04A] font-semibold">Paint Accessories</span>
+          </div>
+          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+            Essential Consumables
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
+            Paint Accessories & Allied Consumables
+          </h1>
+          <p className="text-base sm:text-lg text-gray-300 max-w-3xl font-light leading-relaxed">
+            High-reliability body shop accessories that prevent contamination, ensure accurate mixing ratios, and maintain paint booth cleanliness.
+          </p>
+        </div>
+      </section>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-1 w-full space-y-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {accessories.map((item, idx) => (
+            <div key={idx} className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-2">
+              <h3 className="font-bold text-sm text-[#111111]">{item.title}</h3>
+              <p className="text-xs text-gray-600 leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="p-8 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#C5A04A]">
+          <div>
+            <h3 className="text-lg font-bold">Bundle Accessories with Your Paint Order</h3>
+            <p className="text-xs text-gray-300 mt-1">Combine masking tapes, cups, and strainers with your bulk paint shipment.</p>
+          </div>
+          <Link href="/request-a-quote?category=Paint+Accessories" className="px-6 py-3 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shrink-0">
+            Request Consumables Quote
+          </Link>
+        </div>
+      </main>
+
+      <Footer />
+      <FloatingWhatsApp />
+    </div>
+  );
+}

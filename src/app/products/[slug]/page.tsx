@@ -1,0 +1,179 @@
+"use client";
+
+import { use } from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { 
+  ChevronRight, 
+  ArrowLeft, 
+  Phone, 
+  MessageCircle, 
+  Layers, 
+  ShieldCheck, 
+  FileCheck2,
+  CheckCircle2
+} from "lucide-react";
+import { TopContactBar } from "@/components/layout/TopContactBar";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { FloatingWhatsApp, WhatsAppIcon } from "@/components/shared/FloatingWhatsApp";
+import { INITIAL_PRODUCTS } from "@/data/catalogue";
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export default function ProductDetailPage({ params }: PageProps) {
+  const resolvedParams = use(params);
+  const product = INITIAL_PRODUCTS.find((p) => p.slug === resolvedParams.slug);
+
+  if (!product) {
+    notFound();
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+      <TopContactBar />
+      <Header />
+
+      {/* Breadcrumb Bar */}
+      <div className="bg-[#111111] text-white py-6 px-4 border-b border-[#262626]">
+        <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-gray-400">
+          <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <Link href="/products" className="hover:text-[#C5A04A] transition">Products</Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-gray-300">{product.category}</span>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <span className="text-[#C5A04A] font-semibold truncate max-w-[200px] sm:max-w-none">
+            {product.name}
+          </span>
+        </div>
+      </div>
+
+      {/* Product Detail Layout */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-1 w-full">
+        <Link
+          href="/products"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 hover:text-black mb-8 transition"
+        >
+          <ArrowLeft className="w-4 h-4" /> Back to Catalogue
+        </Link>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* Left Column: Visual Showcase */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="p-12 rounded-2xl border border-[#E5E5E5] bg-[#F9F9F9] flex flex-col items-center justify-center min-h-[380px] shadow-sm relative">
+              <span className="absolute top-4 left-4 px-3 py-1 rounded bg-[#111111] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+                {product.brand}
+              </span>
+              <div className="w-32 h-32 rounded-3xl bg-[#111111] text-[#C5A04A] flex items-center justify-center font-extrabold text-4xl shadow-xl">
+                {product.brand.substring(0, 2).toUpperCase()}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] text-xs text-gray-600 space-y-2">
+              <div className="flex items-center gap-2 font-semibold text-gray-800">
+                <ShieldCheck className="w-4 h-4 text-[#C5A04A]" />
+                Genuine Certified Product
+              </div>
+              <p>Direct supply from authorized manufacturer/distributor channels with complete batch traceability.</p>
+            </div>
+          </div>
+
+          {/* Right Column: Information & Enquiries */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="space-y-3">
+              <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider">
+                {product.category}
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111]">
+                {product.name}
+              </h1>
+              <p className="text-sm text-[#555555] leading-relaxed">
+                {product.shortDescription}
+              </p>
+            </div>
+
+            {/* Strict Business Model Banner: No Public Price */}
+            <div className="p-5 rounded-xl bg-[#111111] text-white space-y-4 border-l-4 border-[#C5A04A]">
+              <div className="flex justify-between items-center">
+                <div>
+                  <span className="text-xs text-gray-400">Pricing Policy</span>
+                  <div className="text-lg font-bold text-[#C5A04A]">
+                    Wholesale & Retail Quotation Only
+                  </div>
+                </div>
+                <span className="text-[11px] px-2.5 py-1 rounded bg-[#222222] text-gray-300 font-medium">
+                  Enquiry Driven
+                </span>
+              </div>
+              <p className="text-xs text-gray-300">
+                To obtain competitive volume rates, trade discounts, or workshop bulk supply pricing, please submit a quotation request.
+              </p>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href={`/request-a-quote?product=${encodeURIComponent(product.name)}`}
+                  className="flex-1 py-3 px-5 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider text-center transition shadow-md"
+                >
+                  Request Official Quotation
+                </Link>
+                <a
+                  href={`https://wa.me/919876543210?text=Hello%20The%20Colour%20Galaxy,%20I%20am%20interested%20in%20${encodeURIComponent(product.name)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-3 px-5 rounded bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-1.5"
+                >
+                  <WhatsAppIcon className="w-4 h-4" /> WhatsApp
+                </a>
+              </div>
+            </div>
+
+            {/* Technical Specifications */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-bold text-[#111111] pb-2 border-b border-gray-200 flex items-center gap-2">
+                <FileCheck2 className="w-5 h-5 text-[#C5A04A]" />
+                Technical Specifications
+              </h3>
+              <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
+                <table className="w-full text-left text-xs">
+                  <tbody className="divide-y divide-gray-100">
+                    {Object.entries(product.specs).map(([label, val], idx) => (
+                      <tr key={label} className={idx % 2 === 0 ? "bg-[#F9F9F9]" : "bg-white"}>
+                        <td className="p-3 font-semibold text-gray-700 w-1/3">{label}</td>
+                        <td className="p-3 text-gray-600">{val}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Applications */}
+            <div className="space-y-3">
+              <h3 className="text-lg font-bold text-[#111111] pb-2 border-b border-gray-200 flex items-center gap-2">
+                <Layers className="w-5 h-5 text-[#C5A04A]" />
+                Recommended Applications
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {product.applications.map((app) => (
+                  <span
+                    key={app}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3F3F3] border border-[#E5E5E5] text-xs text-gray-800 font-medium"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A04A]" />
+                    {app}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+      <FloatingWhatsApp />
+    </div>
+  );
+}

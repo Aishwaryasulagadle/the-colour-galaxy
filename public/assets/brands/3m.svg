@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="transparent"/>
+  <!-- 3M Official Brand Red Logo Representation -->
+  <g fill="#E31B23">
+    <!-- '3' Character -->
+    <path d="M20 15 h38 c9 0 16 6 16 15 c0 5 -3 10 -7 12 c6 2 9 7 9 13 c0 9 -7 15 -17 15 h-39 v-14 h36 c3 0 5 -2 5 -5 s-2 -5 -5 -5 h-20 v-12 h20 c3 0 4 -2 4 -5 s-1 -5 -4 -5 h-37 z"/>
+    <!-- 'M' Character -->
+    <path d="M72 15 h17 l16 30 l16 -30 h17 v55 h-16 v-31 l-14 26 h-7 l-14 -26 v31 h-15 z"/>
+  </g>
+</svg>
