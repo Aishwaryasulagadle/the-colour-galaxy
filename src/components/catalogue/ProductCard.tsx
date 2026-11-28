@@ -17,7 +17,7 @@ export function ProductCard({ product, isCompared, onToggleCompare }: ProductCar
       {/* Visual Product Box */}
       <div className="relative p-6 bg-[#F9F9F9] flex items-center justify-center min-h-[220px]">
         {/* Brand Tag */}
-        <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#111111] text-[#C5A04A] text-[11px] font-bold tracking-wider uppercase z-10">
+        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-gradient-1 text-white text-[11px] font-semibold tracking-wider uppercase z-10">
           {product.brand}
         </span>
 
@@ -41,7 +41,7 @@ export function ProductCard({ product, isCompared, onToggleCompare }: ProductCar
       {/* Product Content Details */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="text-base font-bold text-[#111111] group-hover:text-[#A88432] transition-colors line-clamp-2">
+          <h3 className="font-editorial text-xl font-semibold text-[#080B1B] group-hover:text-[#7962E9] transition-colors line-clamp-2">
             <Link href={`/products/${product.slug}`}>
               {product.name}
             </Link>

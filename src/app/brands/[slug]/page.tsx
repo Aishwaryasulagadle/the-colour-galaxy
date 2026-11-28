@@ -54,7 +54,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       {/* Brand Intro Splash Animation: Opens big brand icon and name only */}
       {showSplash && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#050B14] animate-brand-splash pointer-events-none">
@@ -80,16 +80,16 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/brands" className="hover:text-[#C5A04A] transition">Brands</Link>
+            <Link href="/brands" className="hover:text-[#3B82F6] transition">Brands</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">{brand.name}</span>
+            <span className="text-[#3B82F6] font-semibold">{brand.name}</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
             Official Brand Showcase
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -111,7 +111,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
         </Link>
 
         {/* Brand Information Box */}
-        <div className="p-8 rounded-2xl bg-[#F9F9F9] shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div className="p-8 rounded-2xl bg-[#F8FAFC] shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="flex items-center gap-6">
             <div className="w-24 h-16 relative flex items-center justify-center bg-white p-2 rounded-xl shrink-0 shadow-sm">
               <Image
@@ -124,7 +124,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
             </div>
             <div>
               <div className="flex items-center gap-3">
-                <h2 className="text-2xl font-extrabold text-[#111111]">{brand.name}</h2>
+                <h2 className="text-2xl font-extrabold text-[#14213D]">{brand.name}</h2>
                 {brand.slug === "3m" && (
                   <span className="text-[11px] font-bold uppercase tracking-wider bg-red-100 text-red-700 px-2.5 py-0.5 rounded-full border border-red-200">
                     3M India Partner Supply
@@ -212,7 +212,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
               </a>
             )}
             <div className="flex items-center gap-2 text-xs font-semibold text-gray-800 bg-white px-4 py-2 rounded-lg shadow-sm">
-              <ShieldCheck className="w-4 h-4 text-[#C5A04A]" />
+              <ShieldCheck className="w-4 h-4 text-[#3B82F6]" />
               100% Genuine Certified Stock
             </div>
           </div>
@@ -259,25 +259,25 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 p-8 rounded-2xl bg-[#F9F9F9] shadow-sm flex flex-col justify-between space-y-6">
+              <div className="lg:col-span-4 p-8 rounded-2xl bg-[#F8FAFC] shadow-sm flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-wider block">
+                  <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-wider block">
                     Manufacturing Excellence
                   </span>
-                  <h4 className="text-lg font-extrabold text-[#111111] mt-1">
+                  <h4 className="text-lg font-extrabold text-[#14213D] mt-1">
                     3M India Capabilities
                   </h4>
                   <ul className="mt-4 space-y-3 text-xs text-gray-600">
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>State-of-the-Art Pune Plants:</strong> Dedicated regional production and rapid industrial conversion.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>Customer Innovation Centers:</strong> Bengaluru & Gurgaon R&D centers tailoring solutions for Indian climate conditions.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>Stringent Quality Standards:</strong> Complete batch traceability and zero-defect quality control.</span>
                     </li>
                   </ul>
@@ -293,10 +293,10 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
             {/* Core 3M Technologies Grid - Minimal Borderless Text-Only Presentation */}
             <div className="space-y-6">
               <div className="border-b border-gray-200 pb-4">
-                <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-widest block">
+                <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-widest block">
                   Proprietary Technology Platforms
                 </span>
-                <h3 className="text-2xl font-extrabold text-[#111111] mt-1">
+                <h3 className="text-2xl font-extrabold text-[#14213D] mt-1">
                   Key 3M Automotive & Industrial Systems Available at The Colour Galaxy
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 mt-1 max-w-3xl">
@@ -310,7 +310,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                   <span className="text-xs font-mono font-bold text-red-600 block">
                     SYSTEM 01
                   </span>
-                  <h4 className="font-bold text-base text-[#111111]">
+                  <h4 className="font-bold text-base text-[#14213D]">
                     3M™ Cubitron™ II Abrasives
                   </h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
@@ -323,16 +323,16 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 {/* 2. Perfect-It */}
                 <div className="space-y-2">
-                  <span className="text-xs font-mono font-bold text-[#C5A04A] block">
+                  <span className="text-xs font-mono font-bold text-[#3B82F6] block">
                     SYSTEM 02
                   </span>
-                  <h4 className="font-bold text-base text-[#111111]">
+                  <h4 className="font-bold text-base text-[#14213D]">
                     3M™ Perfect-It™ 1-Step & EX
                   </h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     The industry benchmark for paint defect removal. Efficiently eradicates P1500–P3000 fine sanding scratches, holograms, and swirl marks to produce showroom gloss on modern clearcoats without burn-through.
                   </p>
-                  <div className="text-[11px] font-semibold text-[#A88432]">
+                  <div className="text-[11px] font-semibold text-[#14213D]">
                     Fast Cut Compounds, Waffle Foam Pads, Ultrafine Glaze
                   </div>
                 </div>
@@ -342,7 +342,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                   <span className="text-xs font-mono font-bold text-blue-600 block">
                     SYSTEM 03
                   </span>
-                  <h4 className="font-bold text-base text-[#111111]">
+                  <h4 className="font-bold text-base text-[#14213D]">
                     3M™ PPS™ Series 2.0
                   </h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
@@ -358,7 +358,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                   <span className="text-xs font-mono font-bold text-emerald-600 block">
                     SYSTEM 04
                   </span>
-                  <h4 className="font-bold text-base text-[#111111]">
+                  <h4 className="font-bold text-base text-[#14213D]">
                     3M™ VHB™ & Acrylic Foam Tapes
                   </h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
@@ -414,25 +414,25 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 p-8 rounded-2xl bg-[#F9F9F9] shadow-sm flex flex-col justify-between space-y-6">
+              <div className="lg:col-span-4 p-8 rounded-2xl bg-[#F8FAFC] shadow-sm flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-wider block">
+                  <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-wider block">
                     Product Catalogue Architecture
                   </span>
-                  <h4 className="text-lg font-extrabold text-[#111111] mt-1">
+                  <h4 className="text-lg font-extrabold text-[#14213D] mt-1">
                     Official Directory Segments
                   </h4>
                   <ul className="mt-4 space-y-3 text-xs text-gray-600">
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>Protective & Industrial:</strong> Apcodur epoxies, zinc silicates, and PU topcoats for severe corrosive atmospheres.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>Enamels & Undercoats:</strong> Apcolite Premium Gloss, Satin, and TruCare red oxide and metal zinc primers.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>SmartCare Waterproofing:</strong> Damp Proof, Hydrochem, and 2K elastomeric coatings for roof and foundation barrier protection.</span>
                     </li>
                   </ul>
@@ -448,10 +448,10 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
             {/* Core Asian Paints Categories */}
             <div className="space-y-6">
               <div className="border-b border-gray-200 pb-4">
-                <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-widest block">
+                <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-widest block">
                   Comprehensive Catalogue Solutions
                 </span>
-                <h3 className="text-2xl font-extrabold text-[#111111] mt-1">
+                <h3 className="text-2xl font-extrabold text-[#14213D] mt-1">
                   Key Asian Paints & Asian Paints PPG Portfolios at The Colour Galaxy
                 </h3>
               </div>
@@ -459,7 +459,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-orange-600 block">PORTFOLIO 01</span>
-                  <h4 className="font-bold text-base text-[#111111]">Apcodur Industrial Epoxies</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">Apcodur Industrial Epoxies</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Heavy-duty protective primers and topcoats including <strong>Apcodur 141 Zinc Phosphate Primer</strong> and coal tar epoxies engineered for pipelines, chemical tanks, and structural marine fabrications.
                   </p>
@@ -467,17 +467,17 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-xs font-mono font-bold text-[#C5A04A] block">PORTFOLIO 02</span>
-                  <h4 className="font-bold text-base text-[#111111]">Apcolite Premium Enamels</h4>
+                  <span className="text-xs font-mono font-bold text-[#3B82F6] block">PORTFOLIO 02</span>
+                  <h4 className="font-bold text-base text-[#14213D]">Apcolite Premium Enamels</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     India’s benchmark mirror-like gloss enamel. Formulated with high-oil alkyd resins for unmatched gloss retention, non-yellowing film toughness, and exceptional barrier protection against humidity.
                   </p>
-                  <div className="text-[11px] font-semibold text-[#A88432]">Apcolite Premium Gloss, Satin & TruCare Primers</div>
+                  <div className="text-[11px] font-semibold text-[#14213D]">Apcolite Premium Gloss, Satin & TruCare Primers</div>
                 </div>
 
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-blue-600 block">PORTFOLIO 03</span>
-                  <h4 className="font-bold text-base text-[#111111]">SmartCare & Apcofloor</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">SmartCare & Apcofloor</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Advanced waterproofing polymers and self-levelling epoxy floor screeds. Resists severe hydrostatic pressure, chemical spills, and heavy forklift abrasion in commercial warehouses and basements.
                   </p>
@@ -486,7 +486,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-emerald-600 block">PORTFOLIO 04</span>
-                  <h4 className="font-bold text-base text-[#111111]">PPG Asian Paints Automotive</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">PPG Asian Paints Automotive</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     OEM-approved vehicle refinish systems, electrocoats, and specialized automotive body surfacers that meet international automotive gloss, adhesion, and salt spray resistance specifications.
                   </p>
@@ -538,25 +538,25 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 p-8 rounded-2xl bg-[#F9F9F9] shadow-sm flex flex-col justify-between space-y-6">
+              <div className="lg:col-span-4 p-8 rounded-2xl bg-[#F8FAFC] shadow-sm flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-wider block">
+                  <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-wider block">
                     Surface Engineering Benchmark
                   </span>
-                  <h4 className="text-lg font-extrabold text-[#111111] mt-1">
+                  <h4 className="text-lg font-extrabold text-[#14213D] mt-1">
                     Why Autobodies Choose Norton
                   </h4>
                   <ul className="mt-4 space-y-3 text-xs text-gray-600">
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>No-Fil® Technology:</strong> Waterbased zinc stearate prevents loading and swarf buildup on high-solids primers.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>Multi-Air Cyclonic:</strong> Laser-cut hole pattern drives up to 30% higher dust extraction without hole indexing.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>MeshPower Matrix:</strong> Open ceramic mesh matrix ensures virtually 100% dust extraction for a cleaner shop.</span>
                     </li>
                   </ul>
@@ -572,10 +572,10 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
             {/* Core Norton Technologies */}
             <div className="space-y-6">
               <div className="border-b border-gray-200 pb-4">
-                <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-widest block">
+                <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-widest block">
                   Automotive Refinish & Collision Repair Technologies
                 </span>
-                <h3 className="text-2xl font-extrabold text-[#111111] mt-1">
+                <h3 className="text-2xl font-extrabold text-[#14213D] mt-1">
                   Key Norton Sanding & Surface Systems Available at The Colour Galaxy
                 </h3>
               </div>
@@ -583,7 +583,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-sky-600 block">SERIES 01</span>
-                  <h4 className="font-bold text-base text-[#111111]">Norton MeshPower™</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">Norton MeshPower™</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Open mesh matrix backing with premium ceramic grain. Eliminates the need to align holes with the backup pad, delivering continuous dust-free sanding across primers, gel coats, and e-coats.
                   </p>
@@ -591,17 +591,17 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-xs font-mono font-bold text-[#C5A04A] block">SERIES 02</span>
-                  <h4 className="font-bold text-base text-[#111111]">Norton Cyclonic® Multi-Air</h4>
+                  <span className="text-xs font-mono font-bold text-[#3B82F6] block">SERIES 02</span>
+                  <h4 className="font-bold text-base text-[#14213D]">Norton Cyclonic® Multi-Air</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     All-in-one color-coded collision repair system using laser-cut cyclonic hole arrangements with premium A975 ceramic grains and No-Fil® anti-clogging treatment for ultra-long lifespan.
                   </p>
-                  <div className="text-[11px] font-semibold text-[#A88432]">Color-Coded Stages: Stripping, Filler, Primer, Blending</div>
+                  <div className="text-[11px] font-semibold text-[#14213D]">Color-Coded Stages: Stripping, Filler, Primer, Blending</div>
                 </div>
 
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-blue-600 block">SERIES 03</span>
-                  <h4 className="font-bold text-base text-[#111111]">Norton Dry Sanding Discs</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">Norton Dry Sanding Discs</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     High-efficiency 150mm hook-and-loop (Velcro) discs with multi-hole dust extraction patterns. Heat-treated aluminium oxide grains provide fast, cool cutting on polyester putties and 2K surfacers.
                   </p>
@@ -610,7 +610,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-emerald-600 block">SERIES 04</span>
-                  <h4 className="font-bold text-base text-[#111111]">Norton Black Ice® Wet Sanding</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">Norton Black Ice® Wet Sanding</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Legendary waterproof paper sheets crafted with premium silicon carbide on flexible latex-impregnated paper. Resists curling in water immersion and leaves a consistent, easily polishable micro-scratch pattern.
                   </p>
@@ -662,25 +662,25 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                 </div>
               </div>
 
-              <div className="lg:col-span-4 p-8 rounded-2xl bg-[#F9F9F9] shadow-sm flex flex-col justify-between space-y-6">
+              <div className="lg:col-span-4 p-8 rounded-2xl bg-[#F8FAFC] shadow-sm flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-wider block">
+                  <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-wider block">
                     Trade-Proven Chemistry
                   </span>
-                  <h4 className="text-lg font-extrabold text-[#111111] mt-1">
+                  <h4 className="text-lg font-extrabold text-[#14213D] mt-1">
                     Why Body Shops Rely on Esdee
                   </h4>
                   <ul className="mt-4 space-y-3 text-xs text-gray-600">
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>Cellocoat NC Putty:</strong> Quick-setting knife putty that feather-edges smoothly without shrinking.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>Autocoat 2K Clear:</strong> Deep optical mirror gloss with high petrol and weather resistance.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>SuperSet Primer Surfacers:</strong> High film-build and rapid cure for fast turnaround body repairs.</span>
                     </li>
                   </ul>
@@ -696,10 +696,10 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
             {/* Core Esdee Product Portfolios Grid */}
             <div className="space-y-6">
               <div className="border-b border-gray-200 pb-4">
-                <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-widest block">
+                <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-widest block">
                   Automotive Refinishing & Industrial Portfolios
                 </span>
-                <h3 className="text-2xl font-extrabold text-[#111111] mt-1">
+                <h3 className="text-2xl font-extrabold text-[#14213D] mt-1">
                   Key Esdee Paints Systems Available at The Colour Galaxy
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 mt-1 max-w-3xl">
@@ -710,7 +710,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-amber-600 block">PRODUCT 01</span>
-                  <h4 className="font-bold text-base text-[#111111]">Cellocoat NC Putty</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">Cellocoat NC Putty</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     India&apos;s standard nitrocellulose knifing putty. Smooth buttery consistency that fills pinholes, fine scratches, and tool marks with minimal shrinkage, drying sandable within 20 minutes.
                   </p>
@@ -718,17 +718,17 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-xs font-mono font-bold text-[#C5A04A] block">PRODUCT 02</span>
-                  <h4 className="font-bold text-base text-[#111111]">Autocoat 2K PU Clearcoat</h4>
+                  <span className="text-xs font-mono font-bold text-[#3B82F6] block">PRODUCT 02</span>
+                  <h4 className="font-bold text-base text-[#14213D]">Autocoat 2K PU Clearcoat</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     High-solids two-component polyurethane clear system formulated with aliphatic isocyanate curing agents. Yields high wet-look depth, UV non-yellowing durability, and superior chemical resilience.
                   </p>
-                  <div className="text-[11px] font-semibold text-[#A88432]">2:1 Polyurethane Clear & Isocyanate Hardener</div>
+                  <div className="text-[11px] font-semibold text-[#14213D]">2:1 Polyurethane Clear & Isocyanate Hardener</div>
                 </div>
 
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-orange-600 block">PRODUCT 03</span>
-                  <h4 className="font-bold text-base text-[#111111]">SuperSet 2K Primer Surfacer</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">SuperSet 2K Primer Surfacer</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Ultra-high build two-pack primer surfacer that levels repaired body panels, seals polyester body putties, and provides exceptional hold-out for metallic and solid automotive topcoats.
                   </p>
@@ -737,7 +737,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-emerald-600 block">PRODUCT 04</span>
-                  <h4 className="font-bold text-base text-[#111111]">Industrial Epoxies & PU</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">Industrial Epoxies & PU</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Heavy-duty industrial primers, zinc chromate primers, and Truflor industrial floor coatings engineered for machinery, chassis, structural steel, and commercial truck bodies.
                   </p>
@@ -750,10 +750,10 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
             <div className="p-8 rounded-2xl bg-gray-50 shadow-sm space-y-6">
               <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
                 <div>
-                  <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-wider block">
+                  <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-wider block">
                     Trade Application Sequence
                   </span>
-                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
+                  <h3 className="text-xl font-extrabold text-[#14213D] mt-0.5">
                     Standard Esdee Automotive Refinishing Workflow
                   </h3>
                 </div>
@@ -769,7 +769,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                   </a>
                   <Link
                     href="/request-a-quote?brand=Esdee%20Paints"
-                    className="px-4 py-2 rounded-lg bg-[#111111] hover:bg-black text-[#C5A04A] text-xs font-bold uppercase tracking-wider transition inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-lg bg-[#14213D] hover:bg-black text-[#3B82F6] text-xs font-bold uppercase tracking-wider transition inline-flex items-center gap-1.5"
                   >
                     Get Esdee Rates <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -779,7 +779,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="p-4 rounded-xl bg-white shadow-sm space-y-2">
                   <div className="text-xs font-mono font-bold text-amber-600">STEP 01</div>
-                  <h5 className="font-bold text-sm text-[#111111]">Body Filling & Knifing</h5>
+                  <h5 className="font-bold text-sm text-[#14213D]">Body Filling & Knifing</h5>
                   <p className="text-xs text-gray-600">
                     Application of Esdee Cellocoat NC Putty over prepared metal to level surface depressions and pinholes with zero sag.
                   </p>
@@ -787,7 +787,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 <div className="p-4 rounded-xl bg-white shadow-sm space-y-2">
                   <div className="text-xs font-mono font-bold text-orange-600">STEP 02</div>
-                  <h5 className="font-bold text-sm text-[#111111]">Primer Surfacing</h5>
+                  <h5 className="font-bold text-sm text-[#14213D]">Primer Surfacing</h5>
                   <p className="text-xs text-gray-600">
                     Spray application of SuperSet 2K High-Build Primer Surfacer diluted with Esdee PU Thinner to establish a non-porous sub-base.
                   </p>
@@ -795,7 +795,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 <div className="p-4 rounded-xl bg-white shadow-sm space-y-2">
                   <div className="text-xs font-mono font-bold text-blue-600">STEP 03</div>
-                  <h5 className="font-bold text-sm text-[#111111]">Basecoat Shade Spraying</h5>
+                  <h5 className="font-bold text-sm text-[#14213D]">Basecoat Shade Spraying</h5>
                   <p className="text-xs text-gray-600">
                     Applying customized metallic or solid auto basecoats, mixed according to precise spectrophotometer shade formulas.
                   </p>
@@ -803,7 +803,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 <div className="p-4 rounded-xl bg-white shadow-sm space-y-2">
                   <div className="text-xs font-mono font-bold text-emerald-600">STEP 04</div>
-                  <h5 className="font-bold text-sm text-[#111111]">2K PU Clear Finishing</h5>
+                  <h5 className="font-bold text-sm text-[#14213D]">2K PU Clear Finishing</h5>
                   <p className="text-xs text-gray-600">
                     Two coats of Esdee Autocoat 2K PU Clearcoat to lock in depth, deliver UV shield protection, and provide mirror clear reflection.
                   </p>
@@ -856,25 +856,25 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
               </div>
 
               {/* Technical Certifications */}
-              <div className="lg:col-span-4 p-8 rounded-2xl bg-[#F9F9F9] shadow-sm flex flex-col justify-between space-y-6">
+              <div className="lg:col-span-4 p-8 rounded-2xl bg-[#F8FAFC] shadow-sm flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-wider block">
+                  <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-wider block">
                     Global Protection Benchmark
                   </span>
-                  <h4 className="text-lg font-extrabold text-[#111111] mt-1">
+                  <h4 className="text-lg font-extrabold text-[#14213D] mt-1">
                     Why Industrial Engineers Specify Jotun
                   </h4>
                   <ul className="mt-4 space-y-3 text-xs text-gray-600">
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>Barrier Zinc Primers:</strong> High metallic zinc dust delivers anodic protection in harsh C5-M coastal zones.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>Penguard Epoxies:</strong> Fast recoat times and high dry film build for rapid shop fabrication.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C5A04A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
                       <span><strong>Hardtop Polyurethanes:</strong> Aliphatic isocyanate curing provides non-chalking, non-fading color permanence.</span>
                     </li>
                   </ul>
@@ -890,10 +890,10 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
             {/* Core Jotun Heavy-Duty Product Portfolios Grid */}
             <div className="space-y-6">
               <div className="border-b border-gray-200 pb-4">
-                <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-widest block">
+                <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-widest block">
                   Protective, Marine & Infrastructure Systems
                 </span>
-                <h3 className="text-2xl font-extrabold text-[#111111] mt-1">
+                <h3 className="text-2xl font-extrabold text-[#14213D] mt-1">
                   Key Jotun Coating Systems Available at The Colour Galaxy
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 mt-1 max-w-3xl">
@@ -904,7 +904,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-blue-600 block">STANDARD 01</span>
-                  <h4 className="font-bold text-base text-[#111111]">Jotun Barrier Zinc-Rich</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">Jotun Barrier Zinc-Rich</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Flagship two-component polyamide cured zinc-rich epoxy primers conforming to SSPC-Paint 20 Level 2. Delivers galvanic sacrificial defense on structural steel in extreme C5-M marine and offshore zones.
                   </p>
@@ -912,17 +912,17 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-xs font-mono font-bold text-[#C5A04A] block">STANDARD 02</span>
-                  <h4 className="font-bold text-base text-[#111111]">Jotun Penguard FC & Midcoat</h4>
+                  <span className="text-xs font-mono font-bold text-[#3B82F6] block">STANDARD 02</span>
+                  <h4 className="font-bold text-base text-[#14213D]">Jotun Penguard FC & Midcoat</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     High-build two-pack polyamide cured epoxy coatings designed for structural steel and equipment. Features fast dry-to-recoat capability (2 hours) and exceptional surface tolerance.
                   </p>
-                  <div className="text-[11px] font-semibold text-[#A88432]">Penguard FC, Primer & High-Solids Epoxies</div>
+                  <div className="text-[11px] font-semibold text-[#14213D]">Penguard FC, Primer & High-Solids Epoxies</div>
                 </div>
 
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-cyan-600 block">STANDARD 03</span>
-                  <h4 className="font-bold text-base text-[#111111]">Jotun Hardtop XP Topcoats</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">Jotun Hardtop XP Topcoats</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Aliphatic polyurethane topcoats offering exceptional gloss retention, non-yellowing durability, and low VOC compliance. Provides long-lasting aesthetic and barrier defense for vehicle bodies and facades.
                   </p>
@@ -931,7 +931,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 <div className="space-y-2">
                   <span className="text-xs font-mono font-bold text-emerald-600 block">STANDARD 04</span>
-                  <h4 className="font-bold text-base text-[#111111]">Jotun Tankguard & SteelMaster</h4>
+                  <h4 className="font-bold text-base text-[#14213D]">Jotun Tankguard & SteelMaster</h4>
                   <p className="text-xs text-gray-600 leading-relaxed">
                     Specialized chemical tank linings and SteelMaster water-borne thin film intumescent fireproofing coatings designed to protect structural steel against cellulosic fires up to 240 minutes.
                   </p>
@@ -944,10 +944,10 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
             <div className="p-8 rounded-2xl bg-gray-50 shadow-sm space-y-6">
               <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
                 <div>
-                  <span className="text-xs font-extrabold text-[#C5A04A] uppercase tracking-wider block">
+                  <span className="text-xs font-extrabold text-[#3B82F6] uppercase tracking-wider block">
                     ISO 12944 High-Durability Standard
                   </span>
-                  <h3 className="text-xl font-extrabold text-[#111111] mt-0.5">
+                  <h3 className="text-xl font-extrabold text-[#14213D] mt-0.5">
                     Standard Jotun 3-Coat Heavy Industrial Coating Specification
                   </h3>
                 </div>
@@ -963,7 +963,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
                   </a>
                   <Link
                     href="/request-a-quote?brand=Jotun"
-                    className="px-4 py-2 rounded-lg bg-[#111111] hover:bg-black text-[#C5A04A] text-xs font-bold uppercase tracking-wider transition inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-lg bg-[#14213D] hover:bg-black text-[#3B82F6] text-xs font-bold uppercase tracking-wider transition inline-flex items-center gap-1.5"
                   >
                     Get Jotun Quotation <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -973,7 +973,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="p-4 rounded-xl bg-white shadow-sm space-y-2">
                   <div className="text-xs font-mono font-bold text-blue-600">TIER 01</div>
-                  <h5 className="font-bold text-sm text-[#111111]">Surface Profile Prep</h5>
+                  <h5 className="font-bold text-sm text-[#14213D]">Surface Profile Prep</h5>
                   <p className="text-xs text-gray-600">
                     Abrasive blast cleaning to Sa 2.5 standard with sharp angular profile (50–75 µm) to ensure mechanical anchor pattern.
                   </p>
@@ -981,7 +981,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 <div className="p-4 rounded-xl bg-white shadow-sm space-y-2">
                   <div className="text-xs font-mono font-bold text-cyan-600">TIER 02</div>
-                  <h5 className="font-bold text-sm text-[#111111]">Zinc-Rich Epoxy Primer</h5>
+                  <h5 className="font-bold text-sm text-[#14213D]">Zinc-Rich Epoxy Primer</h5>
                   <p className="text-xs text-gray-600">
                     Jotun Barrier applied at 60–75 µm DFT to provide galvanic corrosion inhibition across the metallic steel substrate.
                   </p>
@@ -989,7 +989,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 <div className="p-4 rounded-xl bg-white shadow-sm space-y-2">
                   <div className="text-xs font-mono font-bold text-amber-600">TIER 03</div>
-                  <h5 className="font-bold text-sm text-[#111111]">High-Build Epoxy Midcoat</h5>
+                  <h5 className="font-bold text-sm text-[#14213D]">High-Build Epoxy Midcoat</h5>
                   <p className="text-xs text-gray-600">
                     Jotun Penguard FC or MIO midcoat applied at 120–150 µm DFT to insulate against moisture penetration and chemical ingress.
                   </p>
@@ -997,7 +997,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 
                 <div className="p-4 rounded-xl bg-white shadow-sm space-y-2">
                   <div className="text-xs font-mono font-bold text-emerald-600">TIER 04</div>
-                  <h5 className="font-bold text-sm text-[#111111]">Aliphatic PU Topcoat</h5>
+                  <h5 className="font-bold text-sm text-[#14213D]">Aliphatic PU Topcoat</h5>
                   <p className="text-xs text-gray-600">
                     Jotun Hardtop XP applied at 50–60 µm DFT for high-gloss aesthetic durability, non-chalking weather defense, and UV protection.
                   </p>
@@ -1010,7 +1010,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
 {/* Product Listing */}
         <div>
           <div className="flex justify-between items-center mb-6">
-            <h3 className="text-xl font-extrabold text-[#111111]">
+            <h3 className="text-xl font-extrabold text-[#14213D]">
               Available {brand.name} Catalogue
             </h3>
             <span className="text-xs text-gray-500 font-medium">
@@ -1032,7 +1032,7 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
               </p>
               <Link
                 href={`/request-a-quote?brand=${encodeURIComponent(brand.name)}`}
-                className="inline-block px-5 py-2.5 rounded bg-[#C5A04A] text-black font-bold text-xs uppercase"
+                className="inline-block px-5 py-2.5 rounded bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white font-bold text-xs uppercase"
               >
                 Submit {brand.name} Enquiry
               </Link>
@@ -1041,14 +1041,14 @@ export default function BrandDetailPage({ params }: BrandPageProps) {
         </div>
 
         {/* Brand Specific Quotation Callout */}
-        <div className="p-8 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#C5A04A]">
+        <div className="p-8 rounded-2xl bg-[#14213D] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#1F3558]">
           <div>
             <h3 className="text-lg font-bold">Need Bulk Rates for {brand.name}?</h3>
             <p className="text-xs text-gray-300 mt-1">We supply commercial cartons and wholesale lots directly to bodyshops across Pune.</p>
           </div>
           <Link
             href={`/request-a-quote?brand=${encodeURIComponent(brand.name)}`}
-            className="px-6 py-3 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shrink-0"
+            className="px-6 py-3 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-extrabold text-xs uppercase tracking-wider transition shrink-0"
           >
             Request {brand.name} Quotation
           </Link>

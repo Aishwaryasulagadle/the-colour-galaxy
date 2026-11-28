@@ -30,10 +30,10 @@ function CompareContent() {
       </Link>
 
       <div className="mb-8">
-        <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider">
+        <span className="text-xs font-bold text-[#3B82F6] uppercase tracking-wider">
           Side-by-Side Comparison
         </span>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111] mt-1">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#14213D] mt-1">
           Comparing {selectedProducts.length} Selected Products
         </h1>
         <p className="text-xs text-gray-500 mt-1">
@@ -42,17 +42,17 @@ function CompareContent() {
       </div>
 
       {selectedProducts.length > 0 ? (
-        <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl bg-white shadow-sm">
+        <div className="overflow-x-auto border border-[#E2E8F0] rounded-2xl bg-white shadow-sm">
           <table className="w-full text-left text-xs min-w-[700px]">
             {/* Header: Product Overview */}
             <thead>
-              <tr className="bg-[#111111] text-white">
-                <th className="p-4 w-48 text-[#C5A04A] font-bold uppercase tracking-wider text-[11px]">
+              <tr className="bg-[#14213D] text-white">
+                <th className="p-4 w-48 text-[#3B82F6] font-bold uppercase tracking-wider text-[11px]">
                   Feature / Product
                 </th>
                 {selectedProducts.map((p) => (
                   <th key={p.id} className="p-4 w-64 align-top">
-                    <span className="text-[10px] text-[#C5A04A] font-bold uppercase tracking-wider block">
+                    <span className="text-[10px] text-[#3B82F6] font-bold uppercase tracking-wider block">
                       {p.brand}
                     </span>
                     <span className="text-sm font-bold text-white block mt-1">
@@ -60,7 +60,7 @@ function CompareContent() {
                     </span>
                     <Link
                       href={`/request-a-quote?product=${encodeURIComponent(p.name)}`}
-                      className="inline-block mt-3 px-3 py-1.5 rounded bg-[#C5A04A] text-black font-bold text-[10px] uppercase tracking-wide hover:bg-[#A88432] transition"
+                      className="inline-block mt-3 px-3 py-1.5 rounded bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white font-bold text-[10px] uppercase tracking-wide hover:bg-[#14213D] transition"
                     >
                       Get Best Price
                     </Link>
@@ -71,7 +71,7 @@ function CompareContent() {
 
             {/* Specs & Attributes */}
             <tbody className="divide-y divide-gray-100 text-gray-700">
-              <tr className="bg-[#F9F9F9]">
+              <tr className="bg-[#F8FAFC]">
                 <td className="p-4 font-bold text-black">Category</td>
                 {selectedProducts.map((p) => (
                   <td key={p.id} className="p-4 font-semibold text-gray-800">{p.category}</td>
@@ -85,7 +85,7 @@ function CompareContent() {
                 ))}
               </tr>
 
-              <tr className="bg-[#F9F9F9]">
+              <tr className="bg-[#F8FAFC]">
                 <td className="p-4 font-bold text-black">Applications</td>
                 {selectedProducts.map((p) => (
                   <td key={p.id} className="p-4">
@@ -121,7 +121,7 @@ function CompareContent() {
           </p>
           <Link
             href="/products"
-            className="inline-block px-5 py-2.5 rounded bg-[#C5A04A] text-black font-bold text-xs uppercase"
+            className="inline-block px-5 py-2.5 rounded bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white font-bold text-xs uppercase"
           >
             Browse Products
           </Link>
@@ -133,7 +133,7 @@ function CompareContent() {
 
 export default function ComparePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       <TopContactBar />
       <Header />
       <Suspense fallback={<div className="p-12 text-center text-xs">Loading comparison...</div>}>

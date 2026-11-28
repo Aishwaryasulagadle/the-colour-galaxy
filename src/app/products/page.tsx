@@ -73,17 +73,17 @@ export default function ProductsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       <TopContactBar />
       <Header />
 
       {/* Breadcrumb Header */}
-      <div className="bg-fluid-banner text-white py-12 px-4 border-b-2 border-[#C5A04A]">
+      <div className="bg-fluid-banner text-white py-12 px-4 border-b-2 border-[#1F3558]">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center gap-2 text-xs text-gray-400 mb-3">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Products Catalogue</span>
+            <span className="text-[#3B82F6] font-semibold">Products Catalogue</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
             Product Catalogue & Solutions
@@ -99,10 +99,10 @@ export default function ProductsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Sidebar Filters */}
           <aside className="lg:col-span-1 space-y-6">
-            <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-6">
-              <div className="flex justify-between items-center pb-4 border-b border-[#E5E5E5]">
-                <h3 className="font-bold text-sm text-[#111111] flex items-center gap-2">
-                  <Filter className="w-4 h-4 text-[#C5A04A]" />
+            <div className="p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-6">
+              <div className="flex justify-between items-center pb-4 border-b border-[#E2E8F0]">
+                <h3 className="font-bold text-sm text-[#14213D] flex items-center gap-2">
+                  <Filter className="w-4 h-4 text-[#3B82F6]" />
                   Filters
                 </h3>
                 <button
@@ -124,7 +124,7 @@ export default function ProductsPage() {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Search product name..."
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A] bg-white"
+                    className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558] bg-white"
                   />
                   <Search className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
                 </div>
@@ -138,7 +138,7 @@ export default function ProductsPage() {
                 <select
                   value={selectedBrand}
                   onChange={(e) => setSelectedBrand(e.target.value)}
-                  className="w-full p-2 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A] bg-white"
+                  className="w-full p-2 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558] bg-white"
                 >
                   <option value="all">All Brands</option>
                   {BRANDS_LIST.map((b) => (
@@ -157,7 +157,7 @@ export default function ProductsPage() {
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full p-2 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A] bg-white"
+                  className="w-full p-2 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558] bg-white"
                 >
                   <option value="all">All Categories</option>
                   {CATEGORIES_LIST.map((c) => (
@@ -170,8 +170,8 @@ export default function ProductsPage() {
             </div>
 
             {/* Bulk Enquiry Direct Banner */}
-            <div className="p-6 rounded-xl bg-[#111111] text-white space-y-4 border border-[#2b2b2b]">
-              <h4 className="font-bold text-sm text-[#C5A04A] flex items-center gap-1.5">
+            <div className="p-6 rounded-xl bg-[#14213D] text-white space-y-4 border border-[#2b2b2b]">
+              <h4 className="font-bold text-sm text-[#3B82F6] flex items-center gap-1.5">
                 <Layers className="w-4 h-4" />
                 Bulk Requirements?
               </h4>
@@ -180,7 +180,7 @@ export default function ProductsPage() {
               </p>
               <Link
                 href="/request-a-quote?bulk=true"
-                className="block text-center py-2 px-3 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-bold text-xs uppercase tracking-wider transition"
+                className="block text-center py-2 px-3 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-bold text-xs uppercase tracking-wider transition"
               >
                 Submit Bulk Enquiry
               </Link>
@@ -190,7 +190,7 @@ export default function ProductsPage() {
           {/* Products Grid Area */}
           <main className="lg:col-span-3 space-y-6">
             {/* Top Bar Sort and Results Count */}
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pb-4 border-b border-[#E5E5E5]">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pb-4 border-b border-[#E2E8F0]">
               <span className="text-xs text-gray-500 font-medium">
                 Showing <strong className="text-black">{filteredProducts.length}</strong> products
               </span>
@@ -200,7 +200,7 @@ export default function ProductsPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="p-1.5 rounded border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A] bg-white text-xs font-semibold"
+                  className="p-1.5 rounded border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558] bg-white text-xs font-semibold"
                 >
                   <option value="name-asc">Product Name (A - Z)</option>
                   <option value="name-desc">Product Name (Z - A)</option>
@@ -228,7 +228,7 @@ export default function ProductsPage() {
                 </p>
                 <button
                   onClick={handleClearFilters}
-                  className="px-4 py-2 rounded bg-[#C5A04A] text-black font-bold text-xs uppercase"
+                  className="px-4 py-2 rounded bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white font-bold text-xs uppercase"
                 >
                   Reset Filters
                 </button>

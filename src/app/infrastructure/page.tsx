@@ -46,21 +46,21 @@ export default function InfrastructurePage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/about-us" className="hover:text-[#C5A04A] transition">About Us</Link>
+            <Link href="/about-us" className="hover:text-[#3B82F6] transition">About Us</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Our Infrastructure</span>
+            <span className="text-[#3B82F6] font-semibold">Our Infrastructure</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
             Facilities & Capabilities
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -73,7 +73,7 @@ export default function InfrastructurePage() {
       </section>
 
       {/* Sub-Navigation */}
-      <div className="bg-[#F9F9F9] border-b border-[#E5E5E5] sticky top-20 z-30">
+      <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] sticky top-20 z-30">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap gap-2 py-3 text-xs font-bold uppercase tracking-wider">
           <Link href="/about-us" className="px-4 py-2 rounded-md hover:bg-white text-gray-700 hover:text-black border border-transparent hover:border-gray-200 transition">
             Overview
@@ -84,7 +84,7 @@ export default function InfrastructurePage() {
           <Link href="/why-choose-us" className="px-4 py-2 rounded-md hover:bg-white text-gray-700 hover:text-black border border-transparent hover:border-gray-200 transition">
             Why Choose Us
           </Link>
-          <Link href="/infrastructure" className="px-4 py-2 rounded-md bg-[#111111] text-[#C5A04A]">
+          <Link href="/infrastructure" className="px-4 py-2 rounded-md bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white">
             Our Infrastructure
           </Link>
         </div>
@@ -94,10 +94,10 @@ export default function InfrastructurePage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full space-y-16">
         {/* Intro */}
         <div className="max-w-3xl space-y-4">
-          <span className="text-xs font-bold text-[#C5A04A] tracking-widest uppercase">
+          <span className="text-xs font-bold text-[#3B82F6] tracking-widest uppercase">
             Facility Overview
           </span>
-          <h2 className="text-3xl font-extrabold text-[#111111]">
+          <h2 className="text-3xl font-extrabold text-[#14213D]">
             Designed for Precision, Safety & Immediate Availability
           </h2>
           <p className="text-sm text-gray-700 leading-relaxed">
@@ -112,15 +112,15 @@ export default function InfrastructurePage() {
             return (
               <div
                 key={idx}
-                className="p-8 rounded-2xl border border-[#E5E5E5] bg-white hover:border-[#C5A04A] hover:shadow-xl transition-all space-y-4"
+                className="p-8 rounded-2xl border border-[#E2E8F0] bg-white hover:border-[#1F3558] hover:shadow-xl transition-all space-y-4"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#111111] text-[#C5A04A] flex items-center justify-center font-bold shadow">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white flex items-center justify-center font-bold shadow">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="font-bold text-lg text-[#111111]">{fac.title}</h3>
+                <h3 className="font-bold text-lg text-[#14213D]">{fac.title}</h3>
                 <p className="text-xs text-gray-600 leading-relaxed">{fac.description}</p>
-                <div className="pt-3 border-t border-gray-100 flex items-center gap-2 text-xs text-[#A88432] font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-[#C5A04A]" /> Certified Operation
+                <div className="pt-3 border-t border-gray-100 flex items-center gap-2 text-xs text-[#14213D] font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-[#3B82F6]" /> Certified Operation
                 </div>
               </div>
             );
@@ -128,9 +128,9 @@ export default function InfrastructurePage() {
         </div>
 
         {/* Location & Visiting Details */}
-        <div className="p-8 sm:p-10 rounded-2xl bg-[#111111] text-white border-l-4 border-[#C5A04A] shadow-xl space-y-6">
+        <div className="p-8 sm:p-10 rounded-2xl bg-[#14213D] text-white border-l-4 border-[#1F3558] shadow-xl space-y-6">
           <div className="flex items-center gap-3">
-            <MapPin className="w-6 h-6 text-[#C5A04A]" />
+            <MapPin className="w-6 h-6 text-[#3B82F6]" />
             <h3 className="text-xl font-bold text-white">Visit Our Facility</h3>
           </div>
           <p className="text-xs text-gray-300 max-w-2xl leading-relaxed">
@@ -154,7 +154,7 @@ export default function InfrastructurePage() {
           <div className="pt-2 flex flex-wrap gap-4">
             <Link
               href="/contact-us"
-              className="px-6 py-3 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-md"
+              className="px-6 py-3 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md"
             >
               Get Directions & Contact
             </Link>

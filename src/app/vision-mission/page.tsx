@@ -22,21 +22,21 @@ export const metadata = {
 
 export default function VisionMissionPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/about-us" className="hover:text-[#C5A04A] transition">About Us</Link>
+            <Link href="/about-us" className="hover:text-[#3B82F6] transition">About Us</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Vision & Mission</span>
+            <span className="text-[#3B82F6] font-semibold">Vision & Mission</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
             Purpose & Commitment
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -49,12 +49,12 @@ export default function VisionMissionPage() {
       </section>
 
       {/* Sub-Navigation */}
-      <div className="bg-[#F9F9F9] border-b border-[#E5E5E5] sticky top-20 z-30">
+      <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] sticky top-20 z-30">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap gap-2 py-3 text-xs font-bold uppercase tracking-wider">
           <Link href="/about-us" className="px-4 py-2 rounded-md hover:bg-white text-gray-700 hover:text-black border border-transparent hover:border-gray-200 transition">
             Overview
           </Link>
-          <Link href="/vision-mission" className="px-4 py-2 rounded-md bg-[#111111] text-[#C5A04A]">
+          <Link href="/vision-mission" className="px-4 py-2 rounded-md bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white">
             Vision & Mission
           </Link>
           <Link href="/why-choose-us" className="px-4 py-2 rounded-md hover:bg-white text-gray-700 hover:text-black border border-transparent hover:border-gray-200 transition">
@@ -71,7 +71,7 @@ export default function VisionMissionPage() {
         {/* Dual Cards: Vision & Mission with Custom Fluid Liquid Marble Background */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Vision */}
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#C5A04A]/60 group transition-all duration-500 hover:shadow-3xl">
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#1F3558]/60 group transition-all duration-500 hover:shadow-3xl">
             {/* Background Gradient */}
             <div 
               className="absolute inset-0 bg-gradient-to-br from-[#0F2027] via-[#203A43] to-[#2C5364]"
@@ -84,7 +84,7 @@ export default function VisionMissionPage() {
                 <div className="w-14 h-14 rounded-xl bg-white/15 backdrop-blur-md text-[#E8D18C] border border-white/20 flex items-center justify-center font-bold shadow-lg">
                   <Eye className="w-7 h-7" />
                 </div>
-                <span className="text-xs font-mono px-3 py-1 rounded bg-[#C5A04A]/30 text-[#E8D18C] border border-[#C5A04A]/50 font-bold backdrop-blur-md">
+                <span className="text-xs font-mono px-3 py-1 rounded bg-[#9333EA]/30 text-[#E8D18C] border border-[#1F3558]/50 font-bold backdrop-blur-md">
                   VISION
                 </span>
               </div>
@@ -120,7 +120,7 @@ export default function VisionMissionPage() {
           </div>
 
           {/* Mission */}
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#C5A04A]/60 group transition-all duration-500 hover:shadow-3xl">
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#1F3558]/60 group transition-all duration-500 hover:shadow-3xl">
             {/* Background Gradient (Mirrored) */}
             <div 
               className="absolute inset-0 bg-gradient-to-br from-[#2C5364] via-[#203A43] to-[#0F2027]"
@@ -133,7 +133,7 @@ export default function VisionMissionPage() {
                 <div className="w-14 h-14 rounded-xl bg-white/15 backdrop-blur-md text-[#E8D18C] border border-white/20 flex items-center justify-center font-bold shadow-lg">
                   <Target className="w-7 h-7" />
                 </div>
-                <span className="text-xs font-mono px-3 py-1 rounded bg-[#C5A04A]/30 text-[#E8D18C] border border-[#C5A04A]/50 font-bold backdrop-blur-md">
+                <span className="text-xs font-mono px-3 py-1 rounded bg-[#9333EA]/30 text-[#E8D18C] border border-[#1F3558]/50 font-bold backdrop-blur-md">
                   MISSION
                 </span>
               </div>
@@ -170,42 +170,42 @@ export default function VisionMissionPage() {
         </div>
 
         {/* Core Values Section */}
-        <div className="space-y-8 pt-8 border-t border-[#E5E5E5]">
+        <div className="space-y-8 pt-8 border-t border-[#E2E8F0]">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold text-[#C5A04A] tracking-widest uppercase">The Pillars of Our Business</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111]">
+            <span className="text-xs font-bold text-[#3B82F6] tracking-widest uppercase">The Pillars of Our Business</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14213D]">
               Core Business Values
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-3">
-              <ShieldCheck className="w-8 h-8 text-[#C5A04A]" />
-              <h3 className="font-bold text-base text-[#111111]">Integrity & Authenticity</h3>
+            <div className="p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-3">
+              <ShieldCheck className="w-8 h-8 text-[#3B82F6]" />
+              <h3 className="font-bold text-base text-[#14213D]">Integrity & Authenticity</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
                 We supply 100% genuine products directly sourced from reputed brands. No counterfeit or adulterated batches.
               </p>
             </div>
 
-            <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-3">
-              <SpectroShadeIcon className="w-8 h-8 text-[#C5A04A]" />
-              <h3 className="font-bold text-base text-[#111111]">Precision & Accuracy</h3>
+            <div className="p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-3">
+              <SpectroShadeIcon className="w-8 h-8 text-[#3B82F6]" />
+              <h3 className="font-bold text-base text-[#14213D]">Precision & Accuracy</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
                 Whether formulating a metallic automotive shade or measuring mixing ratios, accuracy is our primary benchmark.
               </p>
             </div>
 
-            <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-3">
-              <HeartHandshake className="w-8 h-8 text-[#C5A04A]" />
-              <h3 className="font-bold text-base text-[#111111]">Customer Commitment</h3>
+            <div className="p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-3">
+              <HeartHandshake className="w-8 h-8 text-[#3B82F6]" />
+              <h3 className="font-bold text-base text-[#14213D]">Customer Commitment</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
                 We work alongside body shop painters and plant engineers with technical guidance on proper curing and preparation.
               </p>
             </div>
 
-            <div className="p-6 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] space-y-3">
-              <Award className="w-8 h-8 text-[#C5A04A]" />
-              <h3 className="font-bold text-base text-[#111111]">Reliable Partnership</h3>
+            <div className="p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-3">
+              <Award className="w-8 h-8 text-[#3B82F6]" />
+              <h3 className="font-bold text-base text-[#14213D]">Reliable Partnership</h3>
               <p className="text-xs text-gray-600 leading-relaxed">
                 Timely quotation response, transparent invoicing, and local Pune stock availability to prevent workshop downtime.
               </p>
@@ -214,7 +214,7 @@ export default function VisionMissionPage() {
         </div>
 
         {/* CTA Banner */}
-        <div className="p-10 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#C5A04A]">
+        <div className="p-10 rounded-2xl bg-[#14213D] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#1F3558]">
           <div className="space-y-2">
             <h3 className="text-xl font-bold text-white">Experience Our Quality Standard</h3>
             <p className="text-xs text-gray-300">
@@ -223,7 +223,7 @@ export default function VisionMissionPage() {
           </div>
           <Link
             href="/request-a-quote"
-            className="px-6 py-3 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-md shrink-0"
+            className="px-6 py-3 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md shrink-0"
           >
             Request Quotation
           </Link>

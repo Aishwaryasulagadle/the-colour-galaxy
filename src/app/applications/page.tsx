@@ -73,19 +73,19 @@ export default function ApplicationsPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Applications</span>
+            <span className="text-[#3B82F6] font-semibold">Applications</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
             Refinish Workflow Guidance
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -105,17 +105,17 @@ export default function ApplicationsPage() {
             return (
               <div
                 key={idx}
-                className="rounded-2xl border border-[#E5E5E5] bg-white hover:border-[#C5A04A] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+                className="rounded-2xl border border-[#E2E8F0] bg-white hover:border-[#1F3558] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
               >
                 <div className="p-8 space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider bg-[#111111] px-2.5 py-1 rounded">
+                    <span className="text-xs font-bold text-[#3B82F6] uppercase tracking-wider bg-[#14213D] px-2.5 py-1 rounded">
                       {stage.stage}
                     </span>
-                    <Icon className="w-5 h-5 text-gray-400 group-hover:text-[#C5A04A] transition-colors" />
+                    <Icon className="w-5 h-5 text-gray-400 group-hover:text-[#3B82F6] transition-colors" />
                   </div>
 
-                  <h2 className="text-lg font-extrabold text-[#111111] group-hover:text-[#A88432] transition">
+                  <h2 className="text-lg font-extrabold text-[#14213D] group-hover:text-[#14213D] transition">
                     {stage.title}
                   </h2>
 
@@ -129,23 +129,23 @@ export default function ApplicationsPage() {
                     </span>
                     <div className="flex flex-wrap gap-1">
                       {stage.recommendedProducts.map((p, i) => (
-                        <span key={i} className="px-2 py-0.5 rounded bg-[#F3F3F3] text-[10px] text-gray-700">
+                        <span key={i} className="px-2 py-0.5 rounded bg-[#F1F5F9] text-[10px] text-gray-700">
                           {p}
                         </span>
                       ))}
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-lg bg-[#F9F9F9] border border-gray-100 text-[11px] text-gray-600 leading-relaxed">
+                  <div className="p-3 rounded-lg bg-[#F8FAFC] border border-gray-100 text-[11px] text-gray-600 leading-relaxed">
                     <strong className="text-black block mb-0.5">Technician Tip:</strong>
                     {stage.guidelines}
                   </div>
                 </div>
 
-                <div className="p-5 bg-[#F9F9F9] border-t border-gray-100">
+                <div className="p-5 bg-[#F8FAFC] border-t border-gray-100">
                   <Link
                     href={`/products?application=${encodeURIComponent(stage.title)}`}
-                    className="text-xs font-bold text-[#111111] hover:text-[#C5A04A] flex items-center justify-between transition"
+                    className="text-xs font-bold text-[#14213D] hover:text-[#3B82F6] flex items-center justify-between transition"
                   >
                     <span>View Related Products</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -157,7 +157,7 @@ export default function ApplicationsPage() {
         </div>
 
         {/* Technical Support Banner */}
-        <div className="p-10 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#C5A04A]">
+        <div className="p-10 rounded-2xl bg-[#14213D] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#1F3558]">
           <div>
             <h3 className="text-xl font-bold text-white">Need Specific Mixing Ratios or TDS Data?</h3>
             <p className="text-xs text-gray-300 mt-1 max-w-xl">
@@ -166,7 +166,7 @@ export default function ApplicationsPage() {
           </div>
           <Link
             href="/contact-us"
-            className="px-6 py-3 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-md shrink-0"
+            className="px-6 py-3 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md shrink-0"
           >
             Contact Technical Desk
           </Link>

@@ -16,20 +16,20 @@ export default function AutomotiveRefinishPage() {
   const products = INITIAL_PRODUCTS.filter((p) => p.category === "Automotive Refinish" || p.category === "Automotive Paints");
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       <TopContactBar />
       <Header />
 
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/products" className="hover:text-[#C5A04A] transition">Products</Link>
+            <Link href="/products" className="hover:text-[#3B82F6] transition">Products</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Automotive Refinish</span>
+            <span className="text-[#3B82F6] font-semibold">Automotive Refinish</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
             Body Shop Crash Repair
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -47,10 +47,10 @@ export default function AutomotiveRefinishPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200">
             {/* Feature 01 */}
             <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#3B82F6]">
                 01 · Leveling
               </span>
-              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+              <h3 className="text-xl font-extrabold text-[#14213D] tracking-tight">
                 Body Fillers & Putties
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed font-light">
@@ -60,10 +60,10 @@ export default function AutomotiveRefinishPage() {
 
             {/* Feature 02 */}
             <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#3B82F6]">
                 02 · Substrate Bond
               </span>
-              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+              <h3 className="text-xl font-extrabold text-[#14213D] tracking-tight">
                 Plastic Adhesion Promoters
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed font-light">
@@ -73,10 +73,10 @@ export default function AutomotiveRefinishPage() {
 
             {/* Feature 03 */}
             <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#C5A04A]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#3B82F6]">
                 03 · Viscosity & Flow
               </span>
-              <h3 className="text-xl font-extrabold text-[#111111] tracking-tight">
+              <h3 className="text-xl font-extrabold text-[#14213D] tracking-tight">
                 Specialized 2K Thinners
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed font-light">
@@ -87,7 +87,7 @@ export default function AutomotiveRefinishPage() {
         </section>
 
         <div>
-          <h2 className="text-xl font-extrabold text-[#111111] mb-6">Refinish Products</h2>
+          <h2 className="text-xl font-extrabold text-[#14213D] mb-6">Refinish Products</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {products.map((p) => (
               <ProductCard key={p.id} product={p} />
@@ -95,12 +95,12 @@ export default function AutomotiveRefinishPage() {
           </div>
         </div>
 
-        <div className="p-8 rounded-2xl bg-[#111111] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#C5A04A]">
+        <div className="p-8 rounded-2xl bg-[#14213D] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#1F3558]">
           <div>
             <h3 className="text-lg font-bold">Workshop Monthly Supply Contracts</h3>
             <p className="text-xs text-gray-300 mt-1">Direct deliveries to multi-brand bodyshops and insurance claim repair centers in Pune.</p>
           </div>
-          <Link href="/request-a-quote?category=Automotive+Refinish" className="px-6 py-3 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shrink-0">
+          <Link href="/request-a-quote?category=Automotive+Refinish" className="px-6 py-3 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-extrabold text-xs uppercase tracking-wider transition shrink-0">
             Request Refinish Rates
           </Link>
         </div>

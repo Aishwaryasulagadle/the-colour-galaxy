@@ -24,18 +24,18 @@ export const metadata = {
 
 export default function AboutUsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">About Us</span>
+            <span className="text-[#3B82F6] font-semibold">About Us</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
             Corporate Profile
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -48,9 +48,9 @@ export default function AboutUsPage() {
       </section>
 
       {/* Quick Sub-Navigation for About Section */}
-      <div className="bg-[#F9F9F9] border-b border-[#E5E5E5] sticky top-20 z-30">
+      <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] sticky top-20 z-30">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap gap-2 py-3 text-xs font-bold uppercase tracking-wider">
-          <Link href="/about-us" className="px-4 py-2 rounded-md bg-[#111111] text-[#C5A04A]">
+          <Link href="/about-us" className="px-4 py-2 rounded-md bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white">
             Overview
           </Link>
           <Link href="/vision-mission" className="px-4 py-2 rounded-md hover:bg-white text-gray-700 hover:text-black border border-transparent hover:border-gray-200 transition">
@@ -77,13 +77,13 @@ export default function AboutUsPage() {
             <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#C5A04A] animate-pulse" />
-                  <span className="text-xs font-bold text-[#C5A04A] tracking-widest uppercase">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#9333EA] animate-pulse" />
+                  <span className="text-xs font-bold text-[#3B82F6] tracking-widest uppercase">
                     Who We Are
                   </span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] leading-tight">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#14213D] leading-tight">
                   A Passion for Surface Perfection &amp; Professional Paint Systems
                 </h2>
 
@@ -105,7 +105,7 @@ export default function AboutUsPage() {
                 </div>
 
                 <div className="flex flex-col space-y-1">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-[#C5A04A]">Pillar 02</span>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-[#3B82F6]">Pillar 02</span>
                   <span className="text-sm font-bold text-gray-900 tracking-tight">Precision Automated Shade Formulations</span>
                   <span className="text-xs text-gray-600">Computerized tinting dispensations with computerized OEM color matching.</span>
                 </div>
@@ -125,7 +125,7 @@ export default function AboutUsPage() {
             </div>
 
             {/* Right Multicolour Fluid Flow Panel with Custom Liquid Marble Background */}
-            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#C5A04A]/50">
+            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#1F3558]/50">
               {/* Background Fluid Blue & Gold Galaxy Artwork */}
               <div 
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700 hover:scale-105"
@@ -145,7 +145,7 @@ export default function AboutUsPage() {
                         Corporate Highlights
                       </h3>
                     </div>
-                    <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#C5A04A]/30 text-[#E8D18C] border border-[#C5A04A]/60 font-bold backdrop-blur-md">
+                    <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#9333EA]/30 text-[#E8D18C] border border-[#1F3558]/60 font-bold backdrop-blur-md">
                       TCG PUNE
                     </span>
                   </div>
@@ -196,7 +196,7 @@ export default function AboutUsPage() {
 
                 <Link
                   href="/request-a-quote"
-                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#C5A04A] via-[#E8D18C] to-[#C5A04A] hover:brightness-110 text-black font-black text-xs uppercase tracking-wider text-center block transition shadow-2xl"
+                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#9333EA] via-[#E8D18C] to-[#9333EA] hover:brightness-110 text-black font-black text-xs uppercase tracking-wider text-center block transition shadow-2xl"
                 >
                   Request a Trade Quotation
                 </Link>
@@ -209,16 +209,16 @@ export default function AboutUsPage() {
         <div className="space-y-10 pt-10 border-t border-gray-200">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
             <div>
-              <span className="text-xs font-bold text-[#C5A04A] tracking-widest uppercase">
+              <span className="text-xs font-bold text-[#3B82F6] tracking-widest uppercase">
                 Target Sectors
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] mt-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14213D] mt-1">
                 Who Relies on Our Paint &amp; Refinish Systems
               </h2>
             </div>
             <Link
               href="/industries-we-serve"
-              className="text-xs font-bold text-[#111111] hover:text-[#C5A04A] flex items-center gap-1.5 transition"
+              className="text-xs font-bold text-[#14213D] hover:text-[#3B82F6] flex items-center gap-1.5 transition"
             >
               <span>Explore All Industries</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -233,7 +233,7 @@ export default function AboutUsPage() {
                 <span className="font-mono text-sm font-semibold text-gray-400">
                   01
                 </span>
-                <h3 className="text-lg font-bold text-[#111111]">
+                <h3 className="text-lg font-bold text-[#14213D]">
                   Automobile Body Shops
                 </h3>
               </div>
@@ -243,7 +243,7 @@ export default function AboutUsPage() {
               <div className="md:w-1/6 md:text-right shrink-0">
                 <Link
                   href="/industries-we-serve#automotive-body-shops"
-                  className="text-xs font-semibold text-[#111111] hover:text-[#C5A04A] inline-flex items-center gap-1.5"
+                  className="text-xs font-semibold text-[#14213D] hover:text-[#3B82F6] inline-flex items-center gap-1.5"
                 >
                   Learn more <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -256,7 +256,7 @@ export default function AboutUsPage() {
                 <span className="font-mono text-sm font-semibold text-gray-400">
                   02
                 </span>
-                <h3 className="text-lg font-bold text-[#111111]">
+                <h3 className="text-lg font-bold text-[#14213D]">
                   Industrial Fabricators
                 </h3>
               </div>
@@ -266,7 +266,7 @@ export default function AboutUsPage() {
               <div className="md:w-1/6 md:text-right shrink-0">
                 <Link
                   href="/industries-we-serve#industrial-coatings"
-                  className="text-xs font-semibold text-[#111111] hover:text-[#C5A04A] inline-flex items-center gap-1.5"
+                  className="text-xs font-semibold text-[#14213D] hover:text-[#3B82F6] inline-flex items-center gap-1.5"
                 >
                   Learn more <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -279,7 +279,7 @@ export default function AboutUsPage() {
                 <span className="font-mono text-sm font-semibold text-gray-400">
                   03
                 </span>
-                <h3 className="text-lg font-bold text-[#111111]">
+                <h3 className="text-lg font-bold text-[#14213D]">
                   Detailing Studios
                 </h3>
               </div>
@@ -289,7 +289,7 @@ export default function AboutUsPage() {
               <div className="md:w-1/6 md:text-right shrink-0">
                 <Link
                   href="/industries-we-serve#detailing-studios"
-                  className="text-xs font-semibold text-[#111111] hover:text-[#C5A04A] inline-flex items-center gap-1.5"
+                  className="text-xs font-semibold text-[#14213D] hover:text-[#3B82F6] inline-flex items-center gap-1.5"
                 >
                   Learn more <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -302,7 +302,7 @@ export default function AboutUsPage() {
                 <span className="font-mono text-sm font-semibold text-gray-400">
                   04
                 </span>
-                <h3 className="text-lg font-bold text-[#111111]">
+                <h3 className="text-lg font-bold text-[#14213D]">
                   Commercial Fleet Operators
                 </h3>
               </div>
@@ -312,7 +312,7 @@ export default function AboutUsPage() {
               <div className="md:w-1/6 md:text-right shrink-0">
                 <Link
                   href="/industries-we-serve#commercial-fleets"
-                  className="text-xs font-semibold text-[#111111] hover:text-[#C5A04A] inline-flex items-center gap-1.5"
+                  className="text-xs font-semibold text-[#14213D] hover:text-[#3B82F6] inline-flex items-center gap-1.5"
                 >
                   Learn more <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -340,7 +340,7 @@ export default function AboutUsPage() {
             </Link>
             <Link
               href="/request-a-quote"
-              className="px-6 py-2.5 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black text-xs font-extrabold uppercase tracking-wider transition shadow-md"
+              className="px-6 py-2.5 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white text-xs font-extrabold uppercase tracking-wider transition shadow-md"
             >
               Request Quotation
             </Link>

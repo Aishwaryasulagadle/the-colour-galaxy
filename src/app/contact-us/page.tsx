@@ -37,19 +37,19 @@ export default function ContactUsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Contact Us</span>
+            <span className="text-[#3B82F6] font-semibold">Contact Us</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
             Direct Communication
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -67,10 +67,10 @@ export default function ContactUsPage() {
           {/* Left Column: Direct Contact Details & Timings */}
           <div className="lg:col-span-5 space-y-8 animate-fade-in-up delay-100">
             <div className="space-y-3">
-              <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#3B82F6] uppercase tracking-wider">
                 Direct Channels
               </span>
-              <h2 className="text-2xl font-extrabold text-[#111111]">
+              <h2 className="text-2xl font-extrabold text-[#14213D]">
                 Get in Touch With Our Team
               </h2>
               <p className="text-xs text-gray-600 leading-relaxed">
@@ -81,30 +81,30 @@ export default function ContactUsPage() {
             {/* Contact Information Cards */}
             <div className="space-y-4 text-xs">
               {/* Address */}
-              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#C5A04A] flex items-center justify-center shrink-0">
+              <div className="p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-[#111111]">Commercial Premises</h3>
+                  <h3 className="font-bold text-sm text-[#14213D]">Commercial Premises</h3>
                   <p className="text-gray-600 mt-1 leading-relaxed">
                     The Colour Galaxy, Pimpri-Chinchwad Industrial Corridor, Pune, Maharashtra 411019, India.
                   </p>
-                  <span className="text-[11px] text-[#A88432] font-semibold mt-1 inline-block">
+                  <span className="text-[11px] text-[#14213D] font-semibold mt-1 inline-block">
                     Serving Pune, Pimpri, Chakan & Pan-Maharashtra
                   </span>
                 </div>
               </div>
 
               {/* Phone & Hotline */}
-              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#C5A04A] flex items-center justify-center shrink-0">
+              <div className="p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-[#111111]">Phone & Enquiry Hotline</h3>
+                  <h3 className="font-bold text-sm text-[#14213D]">Phone & Enquiry Hotline</h3>
                   <p className="text-gray-600 mt-1">
-                    <a href="tel:+919876543210" className="hover:text-[#C5A04A] font-semibold text-black text-sm block">
+                    <a href="tel:+919876543210" className="hover:text-[#3B82F6] font-semibold text-black text-sm block">
                       +91 98765 43210
                     </a>
                     <span className="text-gray-500">Available Monday to Saturday, 9:30 AM - 7:30 PM</span>
@@ -113,14 +113,14 @@ export default function ContactUsPage() {
               </div>
 
               {/* Email */}
-              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#C5A04A] flex items-center justify-center shrink-0">
+              <div className="p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-[#111111]">Official Email Address</h3>
+                  <h3 className="font-bold text-sm text-[#14213D]">Official Email Address</h3>
                   <p className="text-gray-600 mt-1">
-                    <a href="mailto:info@thecolourgalaxy.com" className="hover:text-[#C5A04A] font-medium block">
+                    <a href="mailto:info@thecolourgalaxy.com" className="hover:text-[#3B82F6] font-medium block">
                       info@thecolourgalaxy.com
                     </a>
                     <span className="text-gray-500">Quotations & Commercial Enquiries</span>
@@ -150,12 +150,12 @@ export default function ContactUsPage() {
               </div>
 
               {/* Working Hours */}
-              <div className="p-5 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#111111] text-[#C5A04A] flex items-center justify-center shrink-0">
+              <div className="p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-[#111111]">Business Operating Hours</h3>
+                  <h3 className="font-bold text-sm text-[#14213D]">Business Operating Hours</h3>
                   <div className="text-gray-600 mt-1 space-y-0.5">
                     <div className="flex justify-between gap-4">
                       <span>Monday – Saturday:</span>
@@ -173,12 +173,12 @@ export default function ContactUsPage() {
 
           {/* Right Column: Contact Message Form */}
           <div className="lg:col-span-7 animate-fade-in-up delay-200">
-            <div className="bg-white border border-[#E5E5E5] rounded-2xl shadow-lg p-6 sm:p-10">
+            <div className="bg-white border border-[#E2E8F0] rounded-2xl shadow-lg p-6 sm:p-10">
               <div className="mb-6 pb-4 border-b border-gray-100">
-                <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#3B82F6] uppercase tracking-wider">
                   Online Messaging
                 </span>
-                <h3 className="text-xl font-extrabold text-[#111111] mt-1">
+                <h3 className="text-xl font-extrabold text-[#14213D] mt-1">
                   Send Us a Direct Message
                 </h3>
                 <p className="text-xs text-gray-500 mt-1">
@@ -187,17 +187,17 @@ export default function ContactUsPage() {
               </div>
 
               {submitted ? (
-                <div className="p-8 rounded-xl bg-[#F9F9F9] border border-[#C5A04A] text-center space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-[#C5A04A] text-black flex items-center justify-center mx-auto">
+                <div className="p-8 rounded-xl bg-[#F8FAFC] border border-[#1F3558] text-center space-y-4">
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="text-xl font-extrabold text-[#111111]">Message Sent Successfully</h4>
+                  <h4 className="text-xl font-extrabold text-[#14213D]">Message Sent Successfully</h4>
                   <p className="text-xs text-gray-600 leading-relaxed max-w-md mx-auto">
                     Thank you, <strong>{formData.name}</strong>. Your message has been received by our Pimpri-Chinchwad sales office. We will get in touch with you shortly.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="px-5 py-2.5 rounded bg-[#111111] text-white font-bold text-xs uppercase"
+                    className="px-5 py-2.5 rounded bg-[#14213D] text-white font-bold text-xs uppercase"
                   >
                     Send Another Message
                   </button>
@@ -215,7 +215,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. Anand Kulkarni"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558]"
                       />
                     </div>
 
@@ -229,7 +229,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. +91 98765 43210"
                         value={formData.mobile}
                         onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558]"
                       />
                     </div>
 
@@ -242,7 +242,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. anand@example.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558]"
                       />
                     </div>
 
@@ -255,7 +255,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. Kulkarni Motors"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558]"
                       />
                     </div>
 
@@ -269,7 +269,7 @@ export default function ContactUsPage() {
                         placeholder="e.g. Pimpri-Chinchwad, Pune"
                         value={formData.city}
                         onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558]"
                       />
                     </div>
 
@@ -280,7 +280,7 @@ export default function ContactUsPage() {
                       <select
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A] bg-white"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558] bg-white"
                       >
                         <option value="General Product Enquiry">General Product Enquiry</option>
                         <option value="Automotive Refinish Supply">Automotive Refinish Supply</option>
@@ -300,14 +300,14 @@ export default function ContactUsPage() {
                         placeholder="Please describe your enquiry, quantities needed, or vehicle paint details..."
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#C5A04A]"
+                        className="w-full p-3 rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558]"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 mt-4"
+                    className="w-full py-3.5 rounded-xl bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2 mt-4"
                   >
                     <Send className="w-4 h-4" /> Send Message
                   </button>
@@ -324,10 +324,10 @@ export default function ContactUsPage() {
         <div className="space-y-4 animate-fade-in-up delay-300">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div>
-              <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#3B82F6] uppercase tracking-wider">
                 Interactive Map
               </span>
-              <h3 className="text-xl font-extrabold text-[#111111]">
+              <h3 className="text-xl font-extrabold text-[#14213D]">
                 Our Location in Pimpri-Chinchwad, Pune
               </h3>
             </div>
@@ -335,13 +335,13 @@ export default function ContactUsPage() {
               href="https://maps.google.com/?q=Pimpri-Chinchwad+Pune"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg bg-[#111111] text-white hover:bg-black text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5"
+              className="px-4 py-2 rounded-lg bg-[#14213D] text-white hover:bg-black text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5"
             >
-              <Navigation className="w-3.5 h-3.5 text-[#C5A04A]" /> Get Directions on Google Maps
+              <Navigation className="w-3.5 h-3.5 text-[#3B82F6]" /> Get Directions on Google Maps
             </a>
           </div>
 
-          <div className="w-full h-80 rounded-2xl overflow-hidden border border-[#E5E5E5] bg-[#F3F3F3] relative shadow-inner">
+          <div className="w-full h-80 rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#F1F5F9] relative shadow-inner">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121059.04711156553!2d73.74312683074092!3d18.625206093551532!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9e78e2ec035%3A0xc3ce70498363624!2sPimpri-Chinchwad%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
               width="100%"

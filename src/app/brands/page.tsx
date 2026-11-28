@@ -14,19 +14,19 @@ export const metadata = {
 
 export default function BrandsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#C5A04A]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#C5A04A] font-semibold">Brands</span>
+            <span className="text-[#3B82F6] font-semibold">Brands</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#C5A04A]/20 border border-[#C5A04A] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
             Brand Directory
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -48,7 +48,7 @@ export default function BrandsPage() {
                 key={brand.slug}
                 className="rounded-2xl bg-white shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
               >
-                <div className="p-8 border-b border-gray-100 bg-[#F9F9F9] flex flex-col items-center text-center">
+                <div className="p-8 border-b border-gray-100 bg-[#F8FAFC] flex flex-col items-center text-center">
                   <div className="w-full h-20 relative flex items-center justify-center p-3 mb-2 group-hover:scale-105 transition-transform">
                     <Image
                       src={brand.logo}
@@ -58,7 +58,7 @@ export default function BrandsPage() {
                       className="object-contain max-h-16 w-auto"
                     />
                   </div>
-                  <h2 className="text-xl font-extrabold text-[#111111] group-hover:text-[#A88432] transition mt-2">
+                  <h2 className="text-xl font-extrabold text-[#14213D] group-hover:text-[#14213D] transition mt-2">
                     {brand.name}
                   </h2>
                   <p className="text-xs text-gray-500 mt-1">{brand.tagline}</p>
@@ -73,7 +73,7 @@ export default function BrandsPage() {
                   <div className="pt-2">
                     <Link
                       href={`/brands/${brand.slug}`}
-                      className="w-full py-3 px-4 rounded-xl bg-[#111111] hover:bg-black text-[#C5A04A] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm flex items-center justify-center gap-2 group-hover:bg-[#C5A04A] group-hover:text-black"
+                      className="w-full py-3 px-4 rounded-xl bg-[#14213D] hover:bg-black text-[#3B82F6] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm flex items-center justify-center gap-2 group-hover:bg-[#9333EA] group-hover:text-black"
                     >
                       View {brand.name} Products <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
@@ -85,9 +85,9 @@ export default function BrandsPage() {
         </div>
 
         {/* Verification Note (Document 02 & Document 04 Compliance) */}
-        <div className="p-6 rounded-xl bg-[#F9F9F9] border border-[#E5E5E5] text-xs text-gray-600 space-y-2">
+        <div className="p-6 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-gray-600 space-y-2">
           <div className="flex items-center gap-2 font-semibold text-gray-800">
-            <ShieldCheck className="w-4 h-4 text-[#C5A04A]" />
+            <ShieldCheck className="w-4 h-4 text-[#3B82F6]" />
             Brand Authenticity & Verification
           </div>
           <p>

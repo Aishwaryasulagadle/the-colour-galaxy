@@ -32,20 +32,20 @@ export default function ProductDetailPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
       <TopContactBar />
       <Header />
 
       {/* Breadcrumb Bar */}
-      <div className="bg-[#111111] text-white py-6 px-4 border-b border-[#262626]">
+      <div className="bg-[#14213D] text-white py-6 px-4 border-b border-[#262626]">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs text-gray-400">
-          <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+          <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link href="/products" className="hover:text-[#C5A04A] transition">Products</Link>
+          <Link href="/products" className="hover:text-[#3B82F6] transition">Products</Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-gray-300">{product.category}</span>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#C5A04A] font-semibold truncate max-w-[200px] sm:max-w-none">
+          <span className="text-[#3B82F6] font-semibold truncate max-w-[200px] sm:max-w-none">
             {product.name}
           </span>
         </div>
@@ -63,18 +63,18 @@ export default function ProductDetailPage({ params }: PageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Left Column: Visual Showcase */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="p-12 rounded-2xl border border-[#E5E5E5] bg-[#F9F9F9] flex flex-col items-center justify-center min-h-[380px] shadow-sm relative">
-              <span className="absolute top-4 left-4 px-3 py-1 rounded bg-[#111111] text-[#C5A04A] text-xs font-bold tracking-wider uppercase">
+            <div className="p-12 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] flex flex-col items-center justify-center min-h-[380px] shadow-sm relative">
+              <span className="absolute top-4 left-4 px-3 py-1 rounded bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white text-xs font-bold tracking-wider uppercase">
                 {product.brand}
               </span>
-              <div className="w-32 h-32 rounded-3xl bg-[#111111] text-[#C5A04A] flex items-center justify-center font-extrabold text-4xl shadow-xl">
+              <div className="w-32 h-32 rounded-3xl bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white flex items-center justify-center font-extrabold text-4xl shadow-xl">
                 {product.brand.substring(0, 2).toUpperCase()}
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] text-xs text-gray-600 space-y-2">
+            <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs text-gray-600 space-y-2">
               <div className="flex items-center gap-2 font-semibold text-gray-800">
-                <ShieldCheck className="w-4 h-4 text-[#C5A04A]" />
+                <ShieldCheck className="w-4 h-4 text-[#3B82F6]" />
                 Genuine Certified Product
               </div>
               <p>Direct supply from authorized manufacturer/distributor channels with complete batch traceability.</p>
@@ -84,10 +84,10 @@ export default function ProductDetailPage({ params }: PageProps) {
           {/* Right Column: Information & Enquiries */}
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-3">
-              <span className="text-xs font-bold text-[#C5A04A] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#3B82F6] uppercase tracking-wider">
                 {product.category}
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111111]">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#14213D]">
                 {product.name}
               </h1>
               <p className="text-sm text-[#555555] leading-relaxed">
@@ -96,11 +96,11 @@ export default function ProductDetailPage({ params }: PageProps) {
             </div>
 
             {/* Strict Business Model Banner: No Public Price */}
-            <div className="p-5 rounded-xl bg-[#111111] text-white space-y-4 border-l-4 border-[#C5A04A]">
+            <div className="p-5 rounded-xl bg-[#14213D] text-white space-y-4 border-l-4 border-[#1F3558]">
               <div className="flex justify-between items-center">
                 <div>
                   <span className="text-xs text-gray-400">Pricing Policy</span>
-                  <div className="text-lg font-bold text-[#C5A04A]">
+                  <div className="text-lg font-bold text-[#3B82F6]">
                     Wholesale & Retail Quotation Only
                   </div>
                 </div>
@@ -115,7 +115,7 @@ export default function ProductDetailPage({ params }: PageProps) {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href={`/request-a-quote?product=${encodeURIComponent(product.name)}`}
-                  className="flex-1 py-3 px-5 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider text-center transition shadow-md"
+                  className="flex-1 py-3 px-5 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-extrabold text-xs uppercase tracking-wider text-center transition shadow-md"
                 >
                   Request Official Quotation
                 </Link>
@@ -132,15 +132,15 @@ export default function ProductDetailPage({ params }: PageProps) {
 
             {/* Technical Specifications */}
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-[#111111] pb-2 border-b border-gray-200 flex items-center gap-2">
-                <FileCheck2 className="w-5 h-5 text-[#C5A04A]" />
+              <h3 className="text-lg font-bold text-[#14213D] pb-2 border-b border-gray-200 flex items-center gap-2">
+                <FileCheck2 className="w-5 h-5 text-[#3B82F6]" />
                 Technical Specifications
               </h3>
-              <div className="rounded-xl border border-[#E5E5E5] overflow-hidden">
+              <div className="rounded-xl border border-[#E2E8F0] overflow-hidden">
                 <table className="w-full text-left text-xs">
                   <tbody className="divide-y divide-gray-100">
                     {Object.entries(product.specs).map(([label, val], idx) => (
-                      <tr key={label} className={idx % 2 === 0 ? "bg-[#F9F9F9]" : "bg-white"}>
+                      <tr key={label} className={idx % 2 === 0 ? "bg-[#F8FAFC]" : "bg-white"}>
                         <td className="p-3 font-semibold text-gray-700 w-1/3">{label}</td>
                         <td className="p-3 text-gray-600">{val}</td>
                       </tr>
@@ -152,17 +152,17 @@ export default function ProductDetailPage({ params }: PageProps) {
 
             {/* Applications */}
             <div className="space-y-3">
-              <h3 className="text-lg font-bold text-[#111111] pb-2 border-b border-gray-200 flex items-center gap-2">
-                <Layers className="w-5 h-5 text-[#C5A04A]" />
+              <h3 className="text-lg font-bold text-[#14213D] pb-2 border-b border-gray-200 flex items-center gap-2">
+                <Layers className="w-5 h-5 text-[#3B82F6]" />
                 Recommended Applications
               </h3>
               <div className="flex flex-wrap gap-2">
                 {product.applications.map((app) => (
                   <span
                     key={app}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3F3F3] border border-[#E5E5E5] text-xs text-gray-800 font-medium"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-xs text-gray-800 font-medium"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A04A]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#3B82F6]" />
                     {app}
                   </span>
                 ))}

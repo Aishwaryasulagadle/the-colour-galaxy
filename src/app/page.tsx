@@ -3,459 +3,499 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { 
-  ArrowRight, 
-  Layers, 
-  ShieldCheck, 
-  FileText, 
-  CheckCircle2, 
-  Palette, 
-  Factory, 
-  Car, 
+import {
+  ArrowRight,
+  Brush,
+  Building2,
+  CheckCircle2,
+  Factory,
+  Home,
+  Layers,
+  Mail,
+  MapPin,
+  MessageCircle,
+  PaintBucket,
+  Palette,
+  Phone,
+  ShieldCheck,
+  Sparkles,
   Wrench,
-  Award,
-  Download
 } from "lucide-react";
-import { 
-  SprayGunIcon, 
-  SandingDiscIcon, 
-  IndustrialShieldIcon, 
-  RotaryBufferIcon, 
-  SpectroShadeIcon 
-} from "@/components/shared/BrandLogo";
-import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
-import { ProductCard } from "@/components/catalogue/ProductCard";
-import { ComparisonTray } from "@/components/catalogue/ComparisonTray";
-import { INITIAL_PRODUCTS, CATEGORIES_LIST, BRANDS_LIST, ProductItem } from "@/data/catalogue";
+
+const PRODUCTS = [
+  {
+    title: "Decorative Paints",
+    description:
+      "Richly pigmented designer finishes that bring depth, warmth, and lasting elegance to modern living spaces.",
+    href: "/products",
+    image: "/assets/product/p1.png",
+    gradient: "from-[#7962E9]/50 via-[#C45DAF]/40 to-[#F28C79]/50",
+    swatch: ["#7962E9", "#C45DAF", "#F7B36C"],
+  },
+  {
+    title: "Interior Paints",
+    description:
+      "Low-VOC, washable, and velvety emulsions crafted for serene bedrooms, vibrant lounges, and refined interiors.",
+    href: "/products",
+    image: "/assets/product/p2.png",
+    gradient: "from-[#769CD6]/50 via-[#7962E9]/40 to-[#C45DAF]/50",
+    swatch: ["#769CD6", "#C8C5D5", "#7962E9"],
+  },
+  {
+    title: "Exterior Paints",
+    description:
+      "Weather-shielded architectural coatings engineered to resist UV fading, monsoon moisture, and dust.",
+    href: "/products",
+    image: "/assets/product/p3.png",
+    gradient: "from-[#54278F]/50 via-[#9333EA]/40 to-[#EC4899]/50",
+    swatch: ["#54278F", "#9333EA", "#F28C79"],
+  },
+  {
+    title: "Industrial Coatings",
+    description:
+      "High-build epoxy and polyurethane systems formulated for manufacturing plants, machinery, and heavy-duty floors.",
+    href: "/industrial-paints",
+    image: "/assets/product/p4.png",
+    gradient: "from-[#7962E9]/50 via-[#9333EA]/40 to-[#769CD6]/50",
+    swatch: ["#211735", "#7962E9", "#769CD6"],
+  },
+  {
+    title: "Protective Coatings",
+    description:
+      "Anti-corrosive, chemical-resistant barriers that safeguard steel structures, pipelines, and critical assets.",
+    href: "/industrial-paints",
+    image: "/assets/product/p5.png",
+    gradient: "from-[#C45DAF]/50 via-[#F28C79]/40 to-[#F7B36C]/50",
+    swatch: ["#C45DAF", "#F28C79", "#F7B36C"],
+  },
+  {
+    title: "Specialty Coatings",
+    description:
+      "Textured finishes, heat-resistant coatings, and precision colour-matched solutions tailored to unique surfaces.",
+    href: "/colour-matching-solutions",
+    image: "/assets/product/p6.png",
+    gradient: "from-[#769CD6]/50 via-[#C45DAF]/40 to-[#F7B36C]/50",
+    swatch: ["#769CD6", "#C45DAF", "#F7B36C"],
+  },
+];
+
+const SERVICES = [
+  {
+    title: "Residential Painting",
+    description:
+      "Complete interior and exterior home painting with clean execution, colour consultation, and lasting finishes.",
+    icon: Home,
+  },
+  {
+    title: "Commercial Painting",
+    description:
+      "Scheduled, minimal-disruption painting for offices, showrooms, hospitality venues, and retail spaces.",
+    icon: Building2,
+  },
+  {
+    title: "Industrial Painting",
+    description:
+      "High-performance coating application for factories, warehouses, structural steel, and industrial floors.",
+    icon: Factory,
+  },
+  {
+    title: "Skilled Painter Services",
+    description:
+      "Trained applicators experienced in decorative textures, precision masking, and flawless multi-coat systems.",
+    icon: Brush,
+  },
+  {
+    title: "Surface Preparation",
+    description:
+      "Thorough sanding, crack filling, priming, and moisture treatment to ensure maximum adhesion and durability.",
+    icon: Wrench,
+  },
+  {
+    title: "Protective Coating Application",
+    description:
+      "Controlled film-thickness application of epoxy, PU, and anti-corrosive systems for demanding environments.",
+    icon: ShieldCheck,
+  },
+];
+
+const WHY_CHOOSE_US = [
+  {
+    title: "Quality Products",
+    description:
+      "Curated decorative, architectural, and industrial coating systems formulated for consistent colour and durability.",
+  },
+  {
+    title: "Professional Expertise",
+    description:
+      "Practical guidance on shade selection, substrate compatibility, and coating specifications for every project.",
+  },
+  {
+    title: "Reliable Services",
+    description:
+      "Disciplined timelines, tidy workspaces, and dependable execution from initial inspection to final walkthrough.",
+  },
+  {
+    title: "Customer Satisfaction",
+    description:
+      "Transparent communication and attentive support tailored to homeowners, contractors, and facility teams.",
+  },
+  {
+    title: "Complete Painting Solutions",
+    description:
+      "Everything under one roof—from surface preparation and primers to topcoats and skilled application.",
+  },
+  {
+    title: "Industrial Coating Knowledge",
+    description:
+      "Deep familiarity with protective, anti-corrosive, and high-build systems for challenging industrial sites.",
+  },
+];
+
+const PROJECTS = [
+  {
+    title: "Velvet Twilight Living Room",
+    category: "Residential",
+    caption: "Matte decorative emulsion with warm accent wall",
+    image: "/assets/background/home.png",
+    gradient: "from-[#211735]/60 via-[#7962E9]/30 to-[#C45DAF]/30",
+  },
+  {
+    title: "Minimalist Villa Facade",
+    category: "Residential",
+    caption: "Weather-shielded exterior architectural finish",
+    image: "/assets/background/home2.png",
+    gradient: "from-[#11152D]/60 via-[#769CD6]/30 to-[#7962E9]/30",
+  },
+  {
+    title: "Executive Corporate Lounge",
+    category: "Commercial",
+    caption: "Low-VOC satin interior system for modern offices",
+    image: "/assets/background/home3.png",
+    gradient: "from-[#17152B]/60 via-[#C45DAF]/30 to-[#F28C79]/30",
+  },
+  {
+    title: "Boutique Hospitality Atrium",
+    category: "Commercial",
+    caption: "Custom-matched palette with textured feature walls",
+    image: "/assets/background/corporate_highlights.jpg",
+    gradient: "from-[#211735]/60 via-[#9333EA]/30 to-[#F7B36C]/25",
+  },
+  {
+    title: "Manufacturing Plant Floor",
+    category: "Industrial",
+    caption: "High-build epoxy floor coating for heavy traffic",
+    image: "/assets/product/p7.png",
+    gradient: "from-[#080B1B]/60 via-[#769CD6]/30 to-[#54278F]/40",
+  },
+  {
+    title: "Structural Steel Facility",
+    category: "Industrial",
+    caption: "Anti-corrosive protective barrier system",
+    image: "/assets/product/p8.png",
+    gradient: "from-[#11152D]/60 via-[#7962E9]/30 to-[#9333EA]/35",
+  },
+];
 
 export default function HomePage() {
-  const [comparedProducts, setComparedProducts] = useState<ProductItem[]>([]);
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [formSubmitted, setFormSubmitted] = useState(false);
 
-  const handleToggleCompare = (product: ProductItem) => {
-    setComparedProducts((prev) => {
-      const exists = prev.some((p) => p.id === product.id);
-      if (exists) {
-        return prev.filter((p) => p.id !== product.id);
-      }
-      if (prev.length >= 4) {
-        alert("You can compare a maximum of 4 products at once.");
-        return prev;
-      }
-      return [...prev, product];
-    });
-  };
+  const filteredProjects =
+    activeCategory === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeCategory);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
-      <TopContactBar />
+    <div className="min-h-screen flex flex-col bg-white text-[#080B1B]">
       <Header />
 
-      {/* 1. TOP VIDEO HERO BANNER */}
-      <section className="relative text-white py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-b-4 border-[#C5A04A] overflow-hidden min-h-[550px] flex items-center">
-        {/* Background Video */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="/assets/banner.mp4" type="video/mp4" />
-        </video>
+      {/* 1. HERO SECTION */}
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-white py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+        {/* Ambient Glows & Flowing Waves */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full bg-[#7962E9]/20 blur-[130px] animate-pulse-glow" />
+          <div className="absolute top-1/4 right-0 w-[480px] h-[480px] rounded-full bg-[#C45DAF]/20 blur-[140px] animate-pulse-glow" />
+          <div className="absolute -bottom-24 left-1/3 w-[420px] h-[420px] rounded-full bg-[#F7B36C]/15 blur-[130px]" />
 
-        {/* Video Overlay - lightened for clear visibility of video even at low screen brightness */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/35 to-black/20" />
+          {/* Flowing SVG Wave */}
+          <svg
+            className="absolute bottom-0 left-0 w-[110%] -ml-[5%] h-64 opacity-35 animate-wave"
+            viewBox="0 0 1440 320"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="heroWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#7962E9" />
+                <stop offset="50%" stopColor="#C45DAF" />
+                <stop offset="100%" stopColor="#F28C79" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#heroWaveGrad)"
+              fillOpacity="0.28"
+              d="M0,192L60,181.3C120,171,240,149,360,160C480,171,600,213,720,218.7C840,224,960,192,1080,170.7C1200,149,1320,139,1380,133.3L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"
+            />
+          </svg>
+        </div>
 
-        <div className="max-w-7xl mx-auto relative z-10 w-full">
-          <div className="max-w-3xl space-y-6">
-            {/* Badge with vibrant luminous border & gold/cyan hint */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/40 border border-[#E8D18C]/70 shadow-[0_0_15px_rgba(197,160,74,0.35)] backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-[#E8D18C] animate-pulse" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FCEEAC] via-[#C5A04A] to-[#67E8F9] text-xs font-extrabold tracking-widest uppercase">
-                Corporate Automotive & Industrial Paint Supplier · Pune
-              </span>
+        <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Editorial Heading */}
+          <div className="lg:col-span-7 space-y-7">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card text-xs uppercase tracking-[0.2em] text-[#4A4860]">
+              <Sparkles className="w-3.5 h-3.5 text-[#C45DAF]" />
+              <span>The Colour Galaxy · Creative Paint &amp; Coating Studio</span>
             </div>
 
-            {/* Main Headline: Pristine White into Galaxy Paint Gradient (Gold -> Coral -> Cyan/Blue) */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
-              <span className="text-white">
-                PRECISION IN EVERY DROP,
-              </span>
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFD56B] via-[#FF8C69] via-50% via-[#67E8F9] to-[#38BDF8] filter drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
-                PERFECTION ON EVERY SURFACE.
+            <h1 className="font-editorial font-semibold text-[44px] sm:text-[60px] lg:text-[84px] leading-[0.98] tracking-tight text-[#080B1B]">
+              Discover the{" "}
+              <span className="text-[#7962E9]">World</span>{" "}
+              <span className="block sm:inline">
+                of <span className="text-gradient-1">Colours</span>
               </span>
             </h1>
 
-            {/* Subtitle with frosted backdrop highlight */}
-            <p className="text-base sm:text-lg text-slate-100 max-w-2xl font-normal leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] bg-black/25 backdrop-blur-[2px] p-2.5 rounded-lg border border-white/10">
-              Serving garages, bodyshops, industrial manufacturers, and detailing studios in Pimpri-Chinchwad & Pune. Discover world-class paints, high-precision abrasives, polishing compounds, and custom shade matching.
+            <p className="text-[16px] sm:text-[17px] text-[#4A4860] max-w-xl leading-relaxed">
+              Transforming spaces with premium paints, professional painting services and advanced industrial coating solutions.
             </p>
 
-            {/* CTAs with vibrant multi-colour effects */}
-            <div className="pt-2 flex flex-wrap gap-4 items-center">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/products"
-                className="px-7 py-3.5 rounded-lg bg-gradient-to-r from-[#FFD56B] via-[#C5A04A] to-[#E5A824] hover:brightness-110 text-black font-extrabold text-sm uppercase tracking-wider shadow-[0_0_20px_rgba(255,213,107,0.4)] inline-flex items-center gap-2 transition-transform hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-1 text-white font-semibold text-[15px] shadow-[0_0_30px_rgba(121,98,233,0.3)] hover:shadow-[0_0_40px_rgba(196,93,175,0.5)] hover:scale-[1.02] transition-all duration-300"
               >
-                <span>Explore Catalogue</span>
-                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                <span>Explore Our Products</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/request-a-quote"
-                className="px-7 py-3.5 rounded-lg bg-black/50 hover:bg-black/75 text-white border-2 border-[#67E8F9] hover:border-[#38BDF8] font-bold text-sm uppercase tracking-wider backdrop-blur-md shadow-[0_0_15px_rgba(103,232,249,0.3)] inline-flex items-center gap-2 transition-all hover:scale-105"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full glass-card text-[#080B1B] font-semibold text-[15px] hover:border-[#C45DAF]/60 hover:bg-[#F7F7FB] transition-all duration-300"
               >
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-[#67E8F9]">
-                  Request Quotation
-                </span>
-              </Link>
-              <Link
-                href="/colour-matching-solutions"
-                className="text-[#67E8F9] hover:text-[#A5F3FC] text-sm font-bold flex items-center gap-1.5 ml-1 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] underline-offset-4 hover:underline transition-colors"
-              >
-                <span>Colour Matching Service</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Request a Quote</span>
               </Link>
             </div>
+          </div>
 
-            {/* Verified highlights bar with jewel badge accents */}
-            <div className="pt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-white/20 text-xs font-semibold">
-              <div className="flex items-center gap-2.5 bg-black/30 px-3 py-1.5 rounded-md border border-amber-400/30 backdrop-blur-sm">
-                <CheckCircle2 className="w-4 h-4 text-[#FFD56B] shrink-0" />
-                <span className="text-amber-100">Genuine Brand Supply</span>
+          {/* Right Visual Composition: Swatch Cards, Palette Fan, Paint Textures */}
+          <div className="lg:col-span-5 relative flex items-center justify-center">
+            <div className="relative w-full max-w-md h-[420px] sm:h-[460px]">
+              {/* Glowing Gradient Circle */}
+              <div className="absolute inset-6 rounded-full bg-gradient-2 opacity-30 blur-2xl animate-pulse-glow" />
+
+              {/* Palette Fan Cards */}
+              <div className="absolute top-6 left-4 w-44 h-56 rounded-2xl glass-card p-3 -rotate-12 animate-float-slow">
+                <div className="w-full h-36 rounded-xl relative overflow-hidden bg-[#54278F]">
+                  <Image
+                    src="/assets/background/home2.png"
+                    alt="Cosmic Violet paint finish"
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#7962E9]/60 to-[#54278F]/50 mix-blend-multiply" />
+                </div>
+                <div className="mt-3 flex items-center justify-between text-xs">
+                  <span className="font-semibold text-white">Cosmic Violet</span>
+                  <span className="text-[#9290A6]">#7962E9</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2.5 bg-black/30 px-3 py-1.5 rounded-md border border-cyan-400/30 backdrop-blur-sm">
-                <CheckCircle2 className="w-4 h-4 text-[#67E8F9] shrink-0" />
-                <span className="text-cyan-100">B2B & Retail Direct Pricing</span>
+
+              <div className="absolute top-14 right-4 w-48 h-60 rounded-2xl glass-card p-3 rotate-6 animate-float-slow">
+                <div className="w-full h-40 rounded-xl relative overflow-hidden bg-[#C45DAF]">
+                  <Image
+                    src="/assets/background/home3.png"
+                    alt="Solaris Coral paint finish"
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#C45DAF]/50 via-[#F28C79]/45 to-[#F7B36C]/50 mix-blend-multiply" />
+                </div>
+                <div className="mt-3 flex items-center justify-between text-xs">
+                  <span className="font-semibold text-white">Solaris Coral</span>
+                  <span className="text-[#9290A6]">#F28C79</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2.5 bg-black/30 px-3 py-1.5 rounded-md border border-emerald-400/30 backdrop-blur-sm col-span-2 sm:col-span-1">
-                <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0" />
-                <span className="text-emerald-100">Pune / Pimpri Fast Dispatch</span>
+
+              {/* Centre Hero Swatch Card */}
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-64 rounded-2xl glass-card p-4 shadow-2xl border border-white/15">
+                <div className="h-32 rounded-xl relative overflow-hidden bg-[#7962E9]">
+                  <Image
+                    src="/assets/background/home.png"
+                    alt="Galaxy Signature paint swirl"
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-1 opacity-45 mix-blend-screen" />
+                </div>
+                <div className="mt-3.5 flex items-center justify-between">
+                  <div>
+                    <p className="font-editorial text-xl font-semibold text-white">
+                      Galaxy Signature
+                    </p>
+                    <p className="text-xs text-[#C8C5D5]">Silk Matte &amp; Protective</p>
+                  </div>
+                  <div className="flex -space-x-1.5">
+                    <span className="w-5 h-5 rounded-full bg-[#7962E9] ring-2 ring-[#17152B]" />
+                    <span className="w-5 h-5 rounded-full bg-[#C45DAF] ring-2 ring-[#17152B]" />
+                    <span className="w-5 h-5 rounded-full bg-[#F7B36C] ring-2 ring-[#17152B]" />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. FEATURED BRANDS (Document 04, Page 01) */}
-      <section className="py-12 bg-[#F9F9F9] border-b border-[#E5E5E5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
-            <div>
-              <span className="text-xs font-bold text-[#C5A04A] tracking-widest uppercase">Reputed Portfolio</span>
-              <h2 className="text-2xl font-extrabold text-[#111111]">Featured Brands</h2>
+      {/* 2. ABOUT SECTION (Clean Light Section for Balanced Contrast) */}
+      <section className="bg-[#F7F7FB] text-[#080B1B] py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <span className="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-[#7962E9]">
+              About The Colour Galaxy
+            </span>
+            <h2 className="font-editorial font-semibold text-4xl sm:text-5xl lg:text-[54px] leading-[1.05] text-[#080B1B]">
+              Where Colours Meet{" "}
+              <span className="text-gradient-1">Creativity</span>
+            </h2>
+            <p className="text-[16px] text-[#3A3852] leading-relaxed">
+              At The Colour Galaxy, we bring together rich architectural pigments, skilled painter craftsmanship, and high-performance industrial coatings. Whether refreshing a private residence or protecting a large-scale facility in Pimpri-Chinchwad and Pune, every surface receives thoughtful preparation and enduring finish.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/about-us"
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#080B1B] text-white font-semibold text-[14px] hover:bg-[#211735] transition"
+              >
+                <span>Learn More</span>
+                <ArrowRight className="w-4 h-4 text-[#F7B36C]" />
+              </Link>
             </div>
-            <Link href="/brands" className="text-xs font-bold text-[#111111] hover:text-[#C5A04A] flex items-center gap-1 transition">
-              View All Brands <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            {BRANDS_LIST.map((brand) => (
-              <Link
-                key={brand.slug}
-                href={`/brands/${brand.slug}`}
-                className="p-5 rounded-2xl bg-white shadow-sm hover:shadow-xl hover:-translate-y-1 active:scale-95 transition-all duration-300 text-center flex flex-col justify-between items-center group h-36 border border-transparent hover:border-[#C5A04A]/30 cursor-pointer"
+          <div className="lg:col-span-6">
+            <div className="p-[2px] rounded-3xl bg-gradient-1 shadow-2xl group">
+              <div className="rounded-[22px] overflow-hidden bg-[#11152D] aspect-[4/3] relative flex items-center justify-center">
+                <Image
+                  src="/assets/background/home.png"
+                  alt="The Colour Galaxy creative paint and interior finishes"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080B1B]/85 via-[#211735]/35 to-transparent" />
+                <div className="relative z-10 mt-auto w-full p-8 flex items-end justify-between gap-4">
+                  <div>
+                    <p className="font-editorial text-3xl text-white font-semibold">
+                      Crafted for Every Surface
+                    </p>
+                    <p className="text-sm text-[#C8C5D5] mt-1">
+                      Decorative emulsions, precision colour matching, and protective industrial systems.
+                    </p>
+                  </div>
+                  <div className="w-12 h-12 shrink-0 rounded-xl bg-gradient-1 flex items-center justify-center shadow-lg">
+                    <Palette className="w-6 h-6 text-white" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. PRODUCTS SECTION */}
+      <section className="bg-white py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-2xl mb-14 space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C45DAF]">
+              Our Product Range
+            </span>
+            <h2 className="font-editorial font-semibold text-4xl sm:text-5xl lg:text-[54px] leading-[1.05] text-[#080B1B]">
+              A Spectrum of{" "}
+              <span className="text-gradient-1">Coating Solutions</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {PRODUCTS.map((product) => (
+              <div
+                key={product.title}
+                className="group relative rounded-2xl p-[1px] bg-[#E6E4F0] hover:bg-gradient-1 transition-all duration-300 shadow-sm hover:shadow-xl"
               >
-                <div className="w-full h-16 relative flex items-center justify-center p-2 group-hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src={brand.logo}
-                    alt={`${brand.name} Official Logo`}
-                    width={130}
-                    height={50}
-                    className="object-contain max-h-12 w-auto transition-transform duration-300"
-                  />
+                <div className="h-full rounded-[15px] bg-white p-6 flex flex-col justify-between space-y-6">
+                  <div>
+                    {/* Visual Swatch Header with Product Image */}
+                    <div className="h-44 rounded-xl relative overflow-hidden mb-5 bg-[#F7F7FB]">
+                      <Image
+                        src={product.image}
+                        alt={product.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className={`absolute inset-0 bg-gradient-to-t ${product.gradient} mix-blend-multiply opacity-75`} />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#080B1B]/60 via-transparent to-transparent" />
+                      <div className="absolute bottom-3 left-3 flex gap-1.5 z-10">
+                        {product.swatch.map((hex) => (
+                          <span
+                            key={hex}
+                            className="w-5 h-5 rounded-full border border-white/80 shadow"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <h3 className="font-editorial text-2xl font-semibold text-[#080B1B] mb-2">
+                      {product.title}
+                    </h3>
+                    <p className="text-[15px] text-[#4A4860] leading-relaxed">
+                      {product.description}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={product.href}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#7962E9] hover:text-[#C45DAF] transition"
+                  >
+                    <span>Explore More</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
-                <div className="w-full pt-2 border-t border-gray-100 flex items-center justify-center gap-1">
-                  <h3 className="font-bold text-xs text-[#111111] group-hover:text-[#A88432] transition truncate">
-                    {brand.name}
-                  </h3>
-                  <ArrowRight className="w-3 h-3 text-[#C5A04A] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                </div>
-              </Link>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. PRODUCT CATEGORIES - CLEAN CARDLESS SHOWCASE */}
-      <section className="py-20 bg-white text-[#111111] border-b border-[#E5E5E5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14 pb-6 border-b border-[#E5E5E5]">
-            <div>
-              <span className="text-xs font-bold text-[#C5A04A] tracking-widest uppercase">
-                Complete Solutions
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#111111] mt-1">
-                Product Categories
-              </h2>
-              <p className="text-sm text-[#555555] mt-2 max-w-2xl">
-                From high-build refinish surfacers to heavy-duty protective industrial coatings and precision dry sanding abrasives.
-              </p>
-            </div>
-            <Link
-              href="/products"
-              className="text-xs font-bold text-[#111111] hover:text-[#C5A04A] flex items-center gap-1.5 transition shrink-0 uppercase tracking-wider"
-            >
-              <span>View All Products</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+      {/* 4. SERVICES SECTION */}
+      <section id="services" className="bg-[#F7F7FB] py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-2xl mb-14 space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7962E9]">
+              Professional Services
+            </span>
+            <h2 className="font-editorial font-semibold text-4xl sm:text-5xl lg:text-[54px] leading-[1.05] text-[#080B1B]">
+              Expertise That{" "}
+              <span className="text-gradient-3">Transforms Spaces</span>
+            </h2>
           </div>
 
-          {/* Clean Cardless List / Horizontal Rows */}
-          <div className="divide-y divide-[#E5E5E5]">
-            {CATEGORIES_LIST.map((cat, idx) => {
-              const CategoryIcon = 
-                idx === 0 ? SprayGunIcon :
-                idx === 1 ? IndustrialShieldIcon :
-                idx === 2 ? SprayGunIcon :
-                idx === 3 ? SandingDiscIcon :
-                idx === 4 ? RotaryBufferIcon : SpectroShadeIcon;
-
-              return (
-                <Link
-                  key={cat.slug}
-                  href={`/${cat.slug}`}
-                  className="py-6 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-6 group hover:pl-2 transition-all duration-300"
-                >
-                  {/* Left: Icon & Title */}
-                  <div className="flex items-start sm:items-center gap-5 md:w-2/5">
-                    <div className="w-12 h-12 rounded-xl bg-[#F3F3F3] group-hover:bg-[#111111] text-[#111111] group-hover:text-[#C5A04A] flex items-center justify-center shrink-0 transition-colors duration-300">
-                      <CategoryIcon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#C5A04A] transition-colors">
-                        {cat.name}
-                      </h3>
-                      <span className="text-xs text-[#777777] font-medium">
-                        {cat.count}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Middle: Description */}
-                  <div className="md:w-2/5">
-                    <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
-                      {cat.description}
-                    </p>
-                  </div>
-
-                  {/* Right: Direct Arrow Link */}
-                  <div className="md:w-1/5 flex justify-end">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111111] group-hover:text-[#C5A04A] transition-colors">
-                      <span>Explore</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. FEATURED PRODUCTS SHOWCASE - MULTICOLOUR GALAXY GRADIENT CARDS */}
-      <section className="py-20 sm:py-24 bg-transparent border-b border-[#E5E5E5] text-[#111111] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-14 pb-6 border-b border-gray-200">
-            <div>
-              <span className="text-xs font-bold text-[#C5A04A] tracking-widest uppercase">
-                Trade Certified Portfolio
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111111] mt-1">
-                Featured Paint & Refinish Systems
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-600 mt-2 max-w-2xl leading-relaxed">
-                Specialized automotive and industrial formulations with batch authenticity and commercial quotation pricing.
-              </p>
-            </div>
-            <Link
-              href="/products"
-              className="px-5 py-2.5 rounded-lg bg-[#111111] hover:bg-black text-[#C5A04A] font-bold text-xs uppercase tracking-wider transition shadow-md shrink-0 flex items-center gap-2"
-            >
-              <span>Explore Catalogue</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {/* Staggered Alternating Single Card Layout:
-              Multicolour galaxy gradient backgrounds, no dark back color, minimal radius
-          */}
-          <div className="space-y-12 sm:space-y-16">
-            {INITIAL_PRODUCTS.map((prod, idx) => {
-              const isLeft = idx % 2 === 0;
-
-              // 6 dynamic distinct multicolour gradient presets reflecting liquid paint galaxy artistry
-              const multiColorGradients = [
-                // 1. Sapphire Blue to Regal Gold & Cyan
-                "from-[#0F2027] via-[#203A43] to-[#2C5364]",
-                // 2. Crimson Wine to Amber Sunset
-                "from-[#2B0927] via-[#5C1D24] to-[#A3432B]",
-                // 3. Deep Royal Indigo to Electric Violet
-                "from-[#1F1C2C] via-[#3B2667] to-[#60359A]",
-                // 4. Emerald Deep to Vibrant Teal
-                "from-[#0B2528] via-[#134E5E] to-[#277D74]",
-                // 5. Imperial Bronze, Copper & Gold
-                "from-[#241A14] via-[#4A2E18] to-[#8C5E28]",
-                // 6. Deep Space Navy to Bright Cyan Wave
-                "from-[#141E30] via-[#243B55] to-[#1E6091]"
-              ];
-
-              const cardGradient = multiColorGradients[idx % multiColorGradients.length];
-
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {SERVICES.map((service) => {
+              const Icon = service.icon;
               return (
                 <div
-                  key={prod.id}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+                  key={service.title}
+                  className="glass-card glass-card-hover rounded-2xl p-7 space-y-4"
                 >
-                  {/* Card Container: occupies 8 cols on left OR right, leaving the opposite side empty */}
-                  <div
-                    className={`col-span-1 lg:col-span-8 ${
-                      isLeft ? "lg:col-start-1" : "lg:col-start-5"
-                    }`}
-                  >
-                    <div className={`group relative rounded-lg overflow-hidden bg-gradient-to-br ${cardGradient} p-[1.5px] shadow-xl hover:shadow-2xl transition-all duration-300`}>
-                      <div className="rounded-lg overflow-hidden bg-white/95 backdrop-blur-md">
-                        {/* Top Visual Area with Multicolour Gradient Banner & Text Over Image */}
-                        <div className={`relative w-full h-72 sm:h-80 bg-gradient-to-br ${cardGradient} overflow-hidden flex items-center justify-center`}>
-                          {/* Multicolour liquid paint light flares */}
-                          <div className="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-[#C5A04A]/30 blur-2xl pointer-events-none" />
-                          <div className="absolute -bottom-12 -right-12 w-56 h-56 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none" />
-
-                          <Image
-                            src={prod.image}
-                            alt={prod.name}
-                            width={500}
-                            height={380}
-                            className="relative z-10 object-contain max-h-60 w-auto drop-shadow-2xl group-hover:scale-105 transition-transform duration-500 p-3"
-                          />
-
-                          {/* Top Overlay Badges */}
-                          <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between pointer-events-none">
-                            <div className="bg-white/95 backdrop-blur-md px-3 py-1 rounded shadow-md pointer-events-auto">
-                              <Image
-                                src={prod.brandLogo || "/assets/logo/TCG_Logo.png"}
-                                alt={`${prod.brand} Logo`}
-                                width={85}
-                                height={26}
-                                className="object-contain max-h-5 w-auto"
-                              />
-                            </div>
-                            <span className="text-xl font-bold text-white/50 font-mono">
-                              0{idx + 1}
-                            </span>
-                          </div>
-
-                          {/* Smooth Bottom Vignette for readable Text Overlay */}
-                          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/85 via-black/50 to-transparent z-20 pointer-events-none" />
-
-                          {/* Text Overlay directly on bottom of image */}
-                          <div className="absolute bottom-3.5 left-3.5 right-3.5 z-30 pointer-events-auto space-y-1">
-                            <div className="flex items-center gap-2">
-                              <span className="text-[10px] font-bold text-[#C5A04A] uppercase tracking-wider bg-black/60 px-2 py-0.5 rounded border border-[#C5A04A]/40 backdrop-blur-sm">
-                                {prod.category}
-                              </span>
-                              <span className="text-[10px] text-gray-200 font-medium hidden sm:inline-block">
-                                Trade Certified Spec
-                              </span>
-                            </div>
-                            <h3 className="text-lg sm:text-xl font-bold text-white drop-shadow leading-tight group-hover:text-[#C5A04A] transition-colors">
-                              <Link href={`/products/${prod.slug}`}>
-                                {prod.name}
-                              </Link>
-                            </h3>
-                          </div>
-                        </div>
-
-                        {/* Content & Specifications Footer */}
-                        <div className="p-5 sm:p-6 space-y-4 bg-white">
-                          <p className="text-xs text-gray-600 leading-relaxed">
-                            {prod.shortDescription}
-                          </p>
-
-                          {/* Compact Technical Specs Bar (Clean Light Tint) */}
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-gray-50 p-3 rounded border border-gray-100">
-                            {Object.entries(prod.specs).map(([key, val]) => (
-                              <div key={key} className="space-y-0.5">
-                                <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wide block truncate">
-                                  {key}
-                                </span>
-                                <span className="font-bold text-[#111111] text-xs block truncate" title={val}>
-                                  {val}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-
-                          {/* Application tags & Actions */}
-                          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-gray-100">
-                            <div className="flex flex-wrap gap-1.5 w-full sm:w-auto">
-                              {prod.applications.map((app, i) => (
-                                <span
-                                  key={i}
-                                  className="text-[10px] font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-700"
-                                >
-                                  {app}
-                                </span>
-                              ))}
-                            </div>
-
-                            <div className="flex items-center gap-2.5 w-full sm:w-auto shrink-0">
-                              <button
-                                onClick={() => handleToggleCompare(prod)}
-                                className={`py-1.5 px-3 rounded border text-xs font-semibold transition flex items-center justify-center gap-1 ${
-                                  comparedProducts.some((p) => p.id === prod.id)
-                                    ? "bg-[#111111] text-[#C5A04A] border-[#111111]"
-                                    : "bg-white text-gray-700 border-gray-300 hover:border-black"
-                                }`}
-                              >
-                                {comparedProducts.some((p) => p.id === prod.id) ? "Comparing" : "Compare"}
-                              </button>
-
-                              <Link
-                                href={`/request-a-quote?product=${encodeURIComponent(prod.name)}`}
-                                className="py-1.5 px-4 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-bold text-xs uppercase tracking-wider transition shadow-sm whitespace-nowrap inline-flex items-center gap-1.5"
-                              >
-                                <span>Get Quote</span>
-                                <ArrowRight className="w-3.5 h-3.5" />
-                              </Link>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                  <div className="w-12 h-12 rounded-xl bg-gradient-1 flex items-center justify-center shadow-lg">
+                    <Icon className="w-6 h-6 text-white" />
                   </div>
-
-                  {/* Empty side for contrast, spacing and visual balance */}
-                  <div
-                    className={`hidden lg:flex col-span-4 flex-col justify-center ${
-                      isLeft ? "lg:col-start-9 pl-6 text-left" : "lg:col-start-1 lg:row-start-1 pr-6 text-right"
-                    }`}
-                  >
-                    <div className="space-y-2">
-                      <span className="text-4xl font-extrabold text-gray-300 font-mono block select-none">
-                        0{idx + 1}
-                      </span>
-                      <h4 className="text-base font-bold text-gray-800 tracking-tight">
-                        {prod.brand} Performance
-                      </h4>
-                      <p className="text-xs text-gray-500 max-w-xs leading-relaxed">
-                        Engineered for professional autobody shops, detailing artisans, and industrial coaters requiring premium durability.
-                      </p>
-                      <Link
-                        href={`/products/${prod.slug}`}
-                        className={`inline-flex items-center gap-1.5 text-xs font-semibold text-[#C5A04A] hover:text-[#A88432] uppercase tracking-wider pt-1 ${
-                          !isLeft ? "flex-row-reverse" : ""
-                        }`}
-                      >
-                        <span>Inspect Specs</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
+                  <h3 className="font-editorial text-2xl font-semibold text-[#080B1B]">
+                    {service.title}
+                  </h3>
+                  <p className="text-[15px] text-[#4A4860] leading-relaxed">
+                    {service.description}
+                  </p>
                 </div>
               );
             })}
@@ -463,85 +503,266 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. INDUSTRIES WE SERVE */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-          <span className="text-xs font-bold text-[#C5A04A] tracking-widest uppercase">Tailored Systems</span>
-          <h2 className="text-3xl font-extrabold text-[#111111]">Industries & Clients We Serve</h2>
-          <p className="text-sm text-[#555555]">
-            Supplying automotive refinishers, multi-brand workshops, factories, detailing studios, and commercial fabricators.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#C5A04A] hover:shadow-lg transition">
-            <Car className="w-8 h-8 text-[#C5A04A] mb-4" />
-            <h3 className="font-bold text-base text-[#111111] mb-2">Automotive Body Shops</h3>
-            <p className="text-xs text-[#555555] leading-relaxed">
-              Complete crash repair supplies: 2K putty, high-build surfacers, OEM basecoats, and scratch-resistant clears.
-            </p>
+      {/* 5. WHY CHOOSE US */}
+      <section className="bg-white py-20 lg:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 bg-[#7962E9]/10 rounded-full blur-[120px]" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F28C79]">
+              Why The Colour Galaxy
+            </span>
+            <h2 className="font-editorial font-semibold text-4xl sm:text-5xl text-[#080B1B]">
+              Built on Craft, Colour &amp;{" "}
+              <span className="text-gradient-1">Care</span>
+            </h2>
           </div>
 
-          <div className="p-6 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#C5A04A] hover:shadow-lg transition">
-            <Factory className="w-8 h-8 text-[#C5A04A] mb-4" />
-            <h3 className="font-bold text-base text-[#111111] mb-2">Industrial Manufacturing</h3>
-            <p className="text-xs text-[#555555] leading-relaxed">
-              Heavy structural epoxies, polyurethane finishes, pipeline coatings, and industrial equipment primers.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#C5A04A] hover:shadow-lg transition">
-            <RotaryBufferIcon className="w-8 h-8 text-[#C5A04A] mb-4" />
-            <h3 className="font-bold text-base text-[#111111] mb-2">Detailing & Ceramic Studios</h3>
-            <p className="text-xs text-[#555555] leading-relaxed">
-              High-tier rubbing compounds, polishing pads, microfibres, and premium gloss-restoring solutions.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#C5A04A] hover:shadow-lg transition">
-            <Wrench className="w-8 h-8 text-[#C5A04A] mb-4" />
-            <h3 className="font-bold text-base text-[#111111] mb-2">Workshops & Dealers</h3>
-            <p className="text-xs text-[#555555] leading-relaxed">
-              Bulk trade discounts, fast local Pune deliveries, and consistent shade matching for regular supply needs.
-            </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {WHY_CHOOSE_US.map((item) => (
+              <div
+                key={item.title}
+                className="glass-card glass-card-hover rounded-2xl p-7 space-y-3"
+              >
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-[#7962E9] shrink-0" />
+                  <h3 className="font-editorial text-2xl font-semibold text-[#080B1B]">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="text-[15px] text-[#4A4860] leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 6. CALL TO ACTION & CATALOGUE DOWNLOAD */}
-      <section className="bg-[#111111] text-white py-16 px-4 sm:px-6 lg:px-8 border-t-2 border-[#C5A04A]">
-        <div className="max-w-5xl mx-auto text-center space-y-6">
-          <h2 className="text-2xl sm:text-4xl font-extrabold">
-            Ready to Streamline Your Paint & Refinish Requirements?
+      {/* 6. PROJECT GALLERY (Clean Light Section with Category Filters) */}
+      <section className="bg-[#F7F7FB] text-[#080B1B] py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7962E9]">
+                Project Gallery
+              </span>
+              <h2 className="font-editorial font-semibold text-4xl sm:text-5xl text-[#080B1B]">
+                Inspiration in{" "}
+                <span className="text-gradient-1">Every Project</span>
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {["All", "Residential", "Commercial", "Industrial"].map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition ${
+                    activeCategory === cat
+                      ? "bg-[#080B1B] text-white shadow-md"
+                      : "bg-white text-[#3A3852] border border-[#E2E0EC] hover:border-[#7962E9]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {filteredProjects.map((project) => (
+              <div
+                key={project.title}
+                className="group rounded-2xl overflow-hidden bg-white border border-[#E6E4F0] shadow-sm hover:shadow-xl transition-all duration-300"
+              >
+                <div className="h-56 relative overflow-hidden bg-[#11152D]">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${project.gradient}`} />
+                  <span className="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-[#080B1B]/80 backdrop-blur-md text-white text-xs font-medium">
+                    {project.category}
+                  </span>
+                </div>
+                <div className="p-6 space-y-1.5">
+                  <h3 className="font-editorial text-2xl font-semibold text-[#080B1B]">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-[#5A5872]">{project.caption}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. CALL TO ACTION */}
+      <section className="relative bg-white py-24 lg:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden text-center">
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[320px] bg-gradient-2 opacity-15 blur-[130px]" />
+          <svg
+            className="absolute bottom-0 left-0 w-full h-40 opacity-20 animate-wave"
+            viewBox="0 0 1440 320"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              fill="#7962E9"
+              fillOpacity="0.25"
+              d="M0,160L80,176C160,192,320,224,480,213.3C640,203,800,149,960,138.7C1120,128,1280,160,1360,176L1440,192L1440,320L0,320Z"
+            />
+          </svg>
+        </div>
+
+        <div className="max-w-4xl mx-auto relative z-10 space-y-8">
+          <h2 className="font-editorial font-semibold text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-[#080B1B]">
+            Let&apos;s Create Something{" "}
+            <span className="text-gradient-1">Beautiful</span>
           </h2>
-          <p className="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto">
-            Contact our product specialists in Pimpri-Chinchwad today. Request quotes for specific parts or submit bulk requirement sheets.
+          <p className="text-[16px] sm:text-[18px] text-[#4A4860] max-w-2xl mx-auto">
+            Speak with our team for shade recommendations, site inspections, and tailored coating specifications.
           </p>
-          <div className="pt-2 flex flex-wrap justify-center gap-4">
+          <div>
             <Link
-              href="/request-a-quote"
-              className="px-8 py-3.5 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-extrabold text-xs uppercase tracking-wider transition shadow-lg"
+              href="/contact-us"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-1 text-white font-semibold text-[15px] shadow-[0_0_32px_rgba(196,93,175,0.35)] hover:scale-[1.03] transition-all duration-300"
             >
-              Request a Quotation
+              <span>Talk to Our Experts</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              href="/technical-resources"
-              className="px-8 py-3.5 rounded bg-transparent hover:bg-[#222222] text-white border border-gray-600 font-bold text-xs uppercase tracking-wider transition inline-flex items-center gap-2"
+          </div>
+        </div>
+      </section>
+
+      {/* 8. CONTACT SECTION */}
+      <section className="bg-[#F7F7FB] py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5 space-y-6">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7962E9]">
+              Get in Touch
+            </span>
+            <h2 className="font-editorial font-semibold text-4xl sm:text-5xl text-[#080B1B]">
+              Visit or Message{" "}
+              <span className="text-gradient-1">Our Team</span>
+            </h2>
+            <p className="text-[15px] text-[#4A4860] leading-relaxed">
+              Reach out for decorative paints, skilled painting services, or industrial &amp; protective coating enquiries.
+            </p>
+
+            <div className="space-y-4 pt-2">
+              <div className="glass-card rounded-xl p-4 flex items-start gap-3.5">
+                <MapPin className="w-5 h-5 text-[#C45DAF] shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-[#6E6C85]">Address</p>
+                  <p className="text-sm text-[#080B1B]">Pimpri-Chinchwad, Pune, Maharashtra 411019, India</p>
+                </div>
+              </div>
+              <div className="glass-card rounded-xl p-4 flex items-center gap-3.5">
+                <Phone className="w-5 h-5 text-[#7962E9] shrink-0" />
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-[#6E6C85]">Phone</p>
+                  <a href="tel:+919876543210" className="text-sm text-[#080B1B] hover:text-[#7962E9] transition">
+                    +91 98765 43210
+                  </a>
+                </div>
+              </div>
+              <div className="glass-card rounded-xl p-4 flex items-center gap-3.5">
+                <Mail className="w-5 h-5 text-[#F28C79] shrink-0" />
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-[#6E6C85]">Email</p>
+                  <a href="mailto:info@thecolourgalaxy.com" className="text-sm text-[#080B1B] hover:text-[#7962E9] transition">
+                    info@thecolourgalaxy.com
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="https://wa.me/919876543210"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 text-[#080B1B] font-semibold text-sm hover:bg-[#25D366]/25 transition"
             >
-              <Download className="w-4 h-4 text-[#C5A04A]" />
-              Download Catalogues
-            </Link>
+              <MessageCircle className="w-4 h-4 text-[#16A34A]" />
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="glass-card rounded-2xl p-7 sm:p-9">
+              {formSubmitted ? (
+                <div className="py-12 text-center space-y-3">
+                  <CheckCircle2 className="w-10 h-10 text-[#7962E9] mx-auto" />
+                  <h3 className="font-editorial text-3xl font-semibold text-[#080B1B]">
+                    Thank You for Reaching Out
+                  </h3>
+                  <p className="text-sm text-[#4A4860]">
+                    Our team will review your enquiry and get back to you shortly.
+                  </p>
+                </div>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setFormSubmitted(true);
+                  }}
+                  className="space-y-5"
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-xs uppercase tracking-wider text-[#4A4860] mb-2">
+                        Your Name
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Full name"
+                        className="w-full rounded-xl bg-white border border-[#E2E0EC] px-4 py-3 text-sm text-[#080B1B] placeholder:text-[#9290A6] focus:outline-none focus:border-[#7962E9]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs uppercase tracking-wider text-[#4A4860] mb-2">
+                        Phone or Email
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="+91 ... or email"
+                        className="w-full rounded-xl bg-white border border-[#E2E0EC] px-4 py-3 text-sm text-[#080B1B] placeholder:text-[#9290A6] focus:outline-none focus:border-[#7962E9]"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider text-[#4A4860] mb-2">
+                      Requirement
+                    </label>
+                    <textarea
+                      rows={4}
+                      required
+                      placeholder="Tell us about your painting or coating requirement..."
+                      className="w-full rounded-xl bg-white border border-[#E2E0EC] px-4 py-3 text-sm text-[#080B1B] placeholder:text-[#9290A6] focus:outline-none focus:border-[#7962E9]"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-1 text-white font-semibold text-sm shadow-lg hover:opacity-95 transition"
+                  >
+                    <span>Send Enquiry</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
       <Footer />
       <FloatingWhatsApp />
-      <ComparisonTray
-        items={comparedProducts}
-        onRemove={(id) => setComparedProducts((prev) => prev.filter((p) => p.id !== id))}
-        onClear={() => setComparedProducts([])}
-      />
     </div>
   );
 }

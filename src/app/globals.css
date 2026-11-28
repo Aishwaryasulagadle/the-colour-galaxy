@@ -1,38 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand Colours from Document 05 Design System */
-  --color-primary-black: #111111;
-  --color-deep-black: #080808;
-  --color-primary-gold: #C5A04A;
-  --color-dark-gold: #A88432;
+  /* Exact Colour Palette */
+  --bg-main: #080B1B;
+  --bg-secondary: #11152D;
+  --bg-card: #17152B;
+  --bg-dark-purple: #211735;
+  --color-violet: #7962E9;
+  --color-purple: #9333EA;
+  --color-pink: #C45DAF;
+  --color-coral: #F28C79;
+  --color-orange: #F7B36C;
+  --color-lavender: #769CD6;
   --color-white: #FFFFFF;
-  --color-light-grey: #F3F3F3;
-  --color-medium-grey: #777777;
-  --color-dark-grey: #333333;
-  --color-border: #E5E5E5;
+  --text-secondary: #C8C5D5;
+  --text-muted: #9290A6;
 
-  /* Theme mappings */
+  /* Gradients */
+  --gradient-1: linear-gradient(100deg, #7962E9, #C45DAF, #F28C79);
+  --gradient-2: linear-gradient(120deg, #54278F, #9333EA, #EC4899);
+  --gradient-3: linear-gradient(120deg, #769CD6, #7962E9, #C45DAF);
+
   --background: #FFFFFF;
-  --foreground: #111111;
+  --foreground: #080B1B;
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  body {
+    background-color: #FFFFFF;
+    color: #080B1B;
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-serif-editorial {
+    font-family: var(--font-cormorant), Georgia, serif;
+  }
 }
 
-/* 
-  Fluid Paint Swirl Background using home.png
-  Applied to Hero & Page Banners across all pages
-*/
+/* Editorial Typography & Gradients */
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.text-gradient-1 {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-2 {
+  background: var(--gradient-2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-3 {
+  background: var(--gradient-3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gradient-1 {
+  background: var(--gradient-1);
+}
+
+.bg-gradient-2 {
+  background: var(--gradient-2);
+}
+
+.bg-gradient-3 {
+  background: var(--gradient-3);
+}
+
+/* Unified Subpage Banner (Bright & Colourful Editorial Theme) */
+.bg-fluid-banner,
 .bg-fluid-paint-galaxy {
-  background-color: #03122c;
-  background-image: 
-    linear-gradient(to bottom, rgba(5, 15, 35, 0.45), rgba(3, 10, 24, 0.75)),
+  background-color: #211735;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(121, 98, 233, 0.45), transparent 50%),
+    radial-gradient(circle at 85% 25%, rgba(196, 93, 175, 0.40), transparent 50%),
+    radial-gradient(circle at 55% 85%, rgba(242, 140, 121, 0.32), transparent 50%),
+    linear-gradient(to bottom, rgba(8, 11, 27, 0.28), rgba(8, 11, 27, 0.48)),
     url("/assets/background/home.png");
   background-size: cover;
   background-position: center;
@@ -40,32 +93,74 @@ body {
   position: relative;
 }
 
-.bg-fluid-paint-galaxy::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(197, 160, 74, 0.20) 0%, transparent 50%);
-  pointer-events: none;
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(8, 11, 27, 0.08);
+  box-shadow: 0 16px 40px rgba(8, 11, 27, 0.07);
 }
 
-/* Subpage banner style using home.png */
-.bg-fluid-banner {
-  background-color: #03122c;
-  background-image: 
-    linear-gradient(to bottom, rgba(3, 12, 28, 0.60), rgba(2, 8, 20, 0.85)),
-    url("/assets/background/home.png");
-  background-size: cover;
-  background-position: center 30%;
-  background-repeat: no-repeat;
-  position: relative;
+.glass-card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.bg-fluid-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 75% 25%, rgba(197, 160, 74, 0.15) 0%, transparent 45%);
-  pointer-events: none;
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(196, 93, 175, 0.45);
+  box-shadow: 0 24px 60px rgba(121, 98, 233, 0.18);
+}
+
+/* Animated Flowing Waves */
+@keyframes wave-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2%, 14px, 0) scale(1.03);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-wave {
+  animation: wave-float 14s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: gentle-float 7s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave,
+  .animate-float-slow,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom Scrollbar */
@@ -75,16 +170,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #080B1B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c5a04a;
+  background: linear-gradient(180deg, #7962E9, #C45DAF);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a88432;
+  background: linear-gradient(180deg, #9333EA, #F28C79);
 }
 
 /* WhatsApp Gentle Float & Ring Ripple Animations */
@@ -100,107 +195,18 @@ body {
 @keyframes wa-ripple {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65);
-  }
-  70% {
-    transform: scale(1.05);
-    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+    opacity: 0.7;
   }
   100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
-  }
-}
-
-.animate-wa-float {
-  animation: wa-bounce 3s ease-in-out infinite, wa-ripple 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Brand Transition & Reveal Keyframes */
-@keyframes brand-splash-fade {
-  0% {
-    opacity: 1;
-    visibility: visible;
-  }
-  75% {
-    opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes brand-logo-reveal {
-  0% {
-    opacity: 0;
-    transform: scale(0.85) translateY(12px);
-  }
-  40% {
-    opacity: 1;
-    transform: scale(1.04) translateY(0);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.96) translateY(-10px);
-  }
-}
-
-@keyframes brand-page-content-reveal {
-  0% {
+    transform: scale(1.55);
     opacity: 0;
   }
-  100% {
-    opacity: 1;
-  }
 }
 
-.animate-brand-splash {
-  animation: brand-splash-fade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.animate-wa-bounce {
+  animation: wa-bounce 3s ease-in-out infinite;
 }
 
-.animate-brand-logo-pop {
-  animation: brand-logo-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.animate-wa-ripple {
+  animation: wa-ripple 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
 }
-
-.animate-brand-content {
-  animation: brand-page-content-reveal 0.4s ease-out 0.65s both;
-}
-
-/* Contact Page Entry Animation: Bottom to Top (Fade in Up) */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(32px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.delay-100 {
-  animation-delay: 100ms;
-}
-
-.delay-150 {
-  animation-delay: 150ms;
-}
-
-.delay-200 {
-  animation-delay: 200ms;
-}
-
-.delay-300 {
-  animation-delay: 300ms;
-}
-
