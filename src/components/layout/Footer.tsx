@@ -1,88 +1,112 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, ArrowRight } from "lucide-react";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 
 export function Footer() {
   return (
-    <footer className="bg-[#080B1B] text-white relative">
-      {/* Thin purple-pink-orange gradient divider */}
-      <div className="h-[2px] w-full bg-gradient-1" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-          {/* Col 1: Company Logo & Description */}
+    <footer className="bg-[#080808] text-white border-t border-[#1f1f1f] pt-16 pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#222222]">
+          {/* Col 1: Company Profile */}
           <div className="space-y-4">
-            <BrandLogo
-              className="h-12 w-auto bg-white/5 p-1.5 rounded-lg"
-              width={150}
-              height={66}
-              variant="footer"
-            />
-            <p className="text-sm text-[#C8C5D5] leading-relaxed">
-              The Colour Galaxy delivers premium decorative paints, skilled painting services, and advanced industrial &amp; protective coating solutions.
+            <div className="flex items-center gap-3">
+              <BrandLogo className="h-12 w-auto bg-white/5 p-1 rounded-lg" width={150} height={66} variant="footer" />
+            </div>
+            <p className="text-sm text-gray-400 leading-relaxed">
+              Your trusted partner for automotive refinish systems, industrial coatings, high-grade abrasives, polishing products, and precision colour matching solutions.
             </p>
-            <p className="text-xs uppercase tracking-widest text-[#F7B36C] font-semibold">
-              Pimpri-Chinchwad, Pune, Maharashtra
-            </p>
+            <div className="pt-2">
+              <span className="text-xs uppercase tracking-wider text-[#C5A04A] font-semibold">
+                Pimpri-Chinchwad, Pune, Maharashtra
+              </span>
+            </div>
           </div>
 
-          {/* Col 2: Navigation Links */}
+          {/* Col 2: Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white pb-2 border-b border-white/10">
-              Navigation
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white border-b border-[#2b2b2b] pb-2">
+              Quick Links
             </h4>
-            <ul className="space-y-2.5 text-sm text-[#C8C5D5]">
-              <li><Link href="/" className="hover:text-white transition">Home</Link></li>
-              <li><Link href="/about-us" className="hover:text-white transition">About Us</Link></li>
-              <li><Link href="/products" className="hover:text-white transition">Products</Link></li>
-              <li><Link href="/#services" className="hover:text-white transition">Services</Link></li>
-              <li><Link href="/industrial-paints" className="hover:text-white transition">Industrial Coatings</Link></li>
-              <li><Link href="/gallery" className="hover:text-white transition">Projects</Link></li>
-              <li><Link href="/contact-us" className="hover:text-white transition">Contact</Link></li>
+            <ul className="space-y-2 text-sm text-gray-400">
+              <li>
+                <Link href="/" className="hover:text-[#C5A04A] transition">Home</Link>
+              </li>
+              <li>
+                <Link href="/about-us" className="hover:text-[#C5A04A] transition">About Our Company</Link>
+              </li>
+              <li>
+                <Link href="/vision-mission" className="hover:text-[#C5A04A] transition">Vision & Mission</Link>
+              </li>
+              <li>
+                <Link href="/why-choose-us" className="hover:text-[#C5A04A] transition">Why Choose Us</Link>
+              </li>
+              <li>
+                <Link href="/infrastructure" className="hover:text-[#C5A04A] transition">Our Infrastructure</Link>
+              </li>
+              <li>
+                <Link href="/gallery" className="hover:text-[#C5A04A] transition">Projects & Gallery</Link>
+              </li>
+              <li>
+                <Link href="/careers" className="hover:text-[#C5A04A] transition">Careers</Link>
+              </li>
             </ul>
           </div>
 
-          {/* Col 3: Product Categories & Services */}
+          {/* Col 3: Products & Brands */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white pb-2 border-b border-white/10">
-              Solutions
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white border-b border-[#2b2b2b] pb-2">
+              Products & Brands
             </h4>
-            <ul className="space-y-2.5 text-sm text-[#C8C5D5]">
-              <li><Link href="/products" className="hover:text-white transition">Decorative Paints</Link></li>
-              <li><Link href="/products" className="hover:text-white transition">Interior &amp; Exterior Paints</Link></li>
-              <li><Link href="/industrial-paints" className="hover:text-white transition">Industrial Coatings</Link></li>
-              <li><Link href="/industrial-paints" className="hover:text-white transition">Protective Coatings</Link></li>
-              <li><Link href="/#services" className="hover:text-white transition">Skilled Painter Services</Link></li>
-              <li><Link href="/colour-matching-solutions" className="hover:text-white transition">Colour Matching</Link></li>
+            <ul className="space-y-2 text-sm text-gray-400">
+              <li>
+                <Link href="/automotive-paints" className="hover:text-[#C5A04A] transition">Automotive Paints</Link>
+              </li>
+              <li>
+                <Link href="/industrial-paints" className="hover:text-[#C5A04A] transition">Industrial Coatings</Link>
+              </li>
+              <li>
+                <Link href="/automotive-refinish" className="hover:text-[#C5A04A] transition">Automotive Refinish</Link>
+              </li>
+              <li>
+                <Link href="/abrasives-sanding" className="hover:text-[#C5A04A] transition">Abrasives & Sanding</Link>
+              </li>
+              <li>
+                <Link href="/polishing-finishing" className="hover:text-[#C5A04A] transition">Polishing Solutions</Link>
+              </li>
+              <li>
+                <Link href="/colour-matching-solutions" className="hover:text-[#C5A04A] transition">Colour Matching</Link>
+              </li>
+              <li>
+                <Link href="/brands/3m" className="hover:text-[#C5A04A] transition">3M Products</Link>
+              </li>
+              <li>
+                <Link href="/brands/norton" className="hover:text-[#C5A04A] transition">Norton Abrasives</Link>
+              </li>
             </ul>
           </div>
 
-          {/* Col 4: Contact Information */}
+          {/* Col 4: Contact & Enquiries */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white pb-2 border-b border-white/10">
-              Contact Information
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white border-b border-[#2b2b2b] pb-2">
+              Contact & Enquiries
             </h4>
-            <div className="space-y-3 text-sm text-[#C8C5D5]">
+            <div className="space-y-2.5 text-sm text-gray-400">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#C45DAF] shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-[#C5A04A] shrink-0 mt-1" />
                 <span>Pimpri-Chinchwad, Pune, Maharashtra 411019, India</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#7962E9] shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-white transition">
-                  +91 98765 43210
-                </a>
+                <Phone className="w-4 h-4 text-[#C5A04A] shrink-0" />
+                <a href="tel:+919876543210" className="hover:text-white transition">+91 98765 43210</a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#F28C79] shrink-0" />
-                <a href="mailto:info@thecolourgalaxy.com" className="hover:text-white transition">
-                  info@thecolourgalaxy.com
-                </a>
+                <Mail className="w-4 h-4 text-[#C5A04A] shrink-0" />
+                <a href="mailto:info@thecolourgalaxy.com" className="hover:text-white transition">info@thecolourgalaxy.com</a>
               </div>
               <div className="pt-2">
                 <Link
                   href="/request-a-quote"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-1 text-white font-semibold text-xs uppercase tracking-wider shadow-lg hover:opacity-95 transition"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#C5A04A] hover:bg-[#A88432] text-black font-bold text-xs uppercase tracking-wide transition shadow"
                 >
                   Request a Quote <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -91,19 +115,17 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#9290A6]">
-          <p>&copy; {new Date().getFullYear()} The Colour Galaxy. All rights reserved.</p>
-          <div className="flex items-center gap-5">
-            <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
-              WhatsApp
-            </a>
-            <Link href="/contact-us" className="hover:text-white transition">
-              Enquiry
-            </Link>
-            <Link href="/faqs" className="hover:text-white transition">
-              FAQs
-            </Link>
+        {/* Footer Bottom Bar */}
+        <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+          <div>
+            &copy; {new Date().getFullYear()} The Colour Galaxy. All rights reserved.
+          </div>
+          <div className="flex flex-wrap gap-4 text-gray-400">
+            <Link href="/privacy-policy" className="hover:text-[#C5A04A] transition">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="hover:text-[#C5A04A] transition">Terms & Conditions</Link>
+            <Link href="/disclaimer" className="hover:text-[#C5A04A] transition">Disclaimer</Link>
+            <Link href="/cookie-policy" className="hover:text-[#C5A04A] transition">Cookie Policy</Link>
+            <Link href="/contact-us" className="hover:text-[#C5A04A] transition">Data Protection</Link>
           </div>
         </div>
       </div>
