@@ -24,42 +24,42 @@ export const metadata = {
 
 export default function AboutUsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
+    <div className="min-h-screen flex flex-col bg-[#F4F7FA] text-[#172B3A]">
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto space-y-4">
-          <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
+          <div className="flex items-center gap-2 text-xs text-slate-300">
+            <Link href="/" className="hover:text-[#FFC928] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#3B82F6] font-semibold">About Us</span>
+            <span className="text-[#FFC928] font-semibold">About Us</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#0B2239] border border-[#FFC928]/40 text-[#FFC928] text-xs font-bold tracking-wider uppercase">
             Corporate Profile
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
             About The Colour Galaxy
           </h1>
-          <p className="text-base sm:text-lg text-gray-300 max-w-3xl font-light leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-200 max-w-3xl font-light leading-relaxed">
             Leading distributor & solution provider for Automotive Refinishing, Industrial Protective Coatings, Precision Sanding Abrasives, and Computerized Colour Matching in Pune.
           </p>
         </div>
       </section>
 
       {/* Quick Sub-Navigation for About Section */}
-      <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] sticky top-20 z-30">
+      <div className="bg-white border-b border-slate-200 sticky top-20 z-30">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap gap-2 py-3 text-xs font-bold uppercase tracking-wider">
-          <Link href="/about-us" className="px-4 py-2 rounded-md bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white">
+          <Link href="/about-us" className="px-4 py-2 rounded-md bg-[#071A2D] text-[#FFC928]">
             Overview
           </Link>
-          <Link href="/vision-mission" className="px-4 py-2 rounded-md hover:bg-white text-gray-700 hover:text-black border border-transparent hover:border-gray-200 transition">
+          <Link href="/vision-mission" className="px-4 py-2 rounded-md hover:bg-[#F4F7FA] text-[#172B3A] transition">
             Vision & Mission
           </Link>
-          <Link href="/why-choose-us" className="px-4 py-2 rounded-md hover:bg-white text-gray-700 hover:text-black border border-transparent hover:border-gray-200 transition">
+          <Link href="/why-choose-us" className="px-4 py-2 rounded-md hover:bg-[#F4F7FA] text-[#172B3A] transition">
             Why Choose Us
           </Link>
-          <Link href="/infrastructure" className="px-4 py-2 rounded-md hover:bg-white text-gray-700 hover:text-black border border-transparent hover:border-gray-200 transition">
+          <Link href="/infrastructure" className="px-4 py-2 rounded-md hover:bg-[#F4F7FA] text-[#172B3A] transition">
             Our Infrastructure
           </Link>
         </div>
@@ -77,13 +77,13 @@ export default function AboutUsPage() {
             <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#9333EA] animate-pulse" />
-                  <span className="text-xs font-bold text-[#3B82F6] tracking-widest uppercase">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FFC928] animate-pulse" />
+                  <span className="text-xs font-bold text-[#1265A8] tracking-widest uppercase">
                     Who We Are
                   </span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#14213D] leading-tight">
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#172B3A] leading-tight">
                   A Passion for Surface Perfection &amp; Professional Paint Systems
                 </h2>
 
@@ -125,70 +125,70 @@ export default function AboutUsPage() {
             </div>
 
             {/* Right Multicolour Fluid Flow Panel with Custom Liquid Marble Background */}
-            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-2xl border-2 border-[#1F3558]/50">
-              {/* Background Fluid Blue & Gold Galaxy Artwork */}
+            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden shadow-2xl border border-[#1265A8]/40 bg-[#071A2D]">
+              {/* Background Industrial Lab Artwork */}
               <div 
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700 hover:scale-105"
-                style={{ backgroundImage: `url('/assets/background/corporate_highlights.jpg')` }}
+                style={{ backgroundImage: `url('/assets/redesign/about-lab.jpg')` }}
               />
-              {/* Subtle Darkening Overlay for Perfect Text Legibility */}
-              <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/75 backdrop-blur-[2px]" />
+              {/* Dark Navy Overlay for Text Legibility */}
+              <div className="absolute inset-0 bg-gradient-to-b from-[#071A2D]/90 via-[#0B2239]/85 to-[#071A2D]/95" />
 
               <div className="relative z-10 h-full w-full text-white p-7 sm:p-8 flex flex-col justify-between space-y-6">
                 <div>
-                  <div className="flex items-center justify-between pb-4 border-b border-white/20">
+                  <div className="flex items-center justify-between pb-4 border-b border-white/15">
                     <div>
-                      <span className="text-[10px] font-bold text-[#E8D18C] uppercase tracking-wider block">
+                      <span className="text-[10px] font-bold text-[#FFC928] uppercase tracking-wider block">
                         Enterprise DNA
                       </span>
-                      <h3 className="text-xl sm:text-2xl font-black text-white drop-shadow">
+                      <h3 className="text-xl sm:text-2xl font-black text-white">
                         Corporate Highlights
                       </h3>
                     </div>
-                    <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#9333EA]/30 text-[#E8D18C] border border-[#1F3558]/60 font-bold backdrop-blur-md">
+                    <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#0B2239] text-[#FFC928] border border-[#FFC928]/40 font-bold">
                       TCG PUNE
                     </span>
                   </div>
 
-                  {/* Flowing Information Stream with High-Contrast Glass Badges */}
+                  {/* Flowing Information Stream */}
                   <div className="divide-y divide-white/15 text-xs">
                     <div className="py-3 flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-md bg-white/15 backdrop-blur-md text-[#E8D18C] border border-white/20 flex items-center justify-center shrink-0 font-bold shadow">
+                      <div className="w-8 h-8 rounded-md bg-white/10 text-[#FFC928] border border-white/15 flex items-center justify-center shrink-0 font-bold">
                         <MapPin className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="font-bold text-white block text-xs drop-shadow-sm">Strategic Location</span>
-                        <p className="text-gray-200 mt-0.5 font-normal">Pimpri-Chinchwad, Pune, Maharashtra, India</p>
+                        <span className="font-bold text-white block text-xs">Strategic Location</span>
+                        <p className="text-slate-300 mt-0.5 font-normal">Pimpri-Chinchwad, Pune, Maharashtra, India</p>
                       </div>
                     </div>
 
                     <div className="py-3 flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-md bg-white/15 backdrop-blur-md text-[#E8D18C] border border-white/20 flex items-center justify-center shrink-0 font-bold shadow">
+                      <div className="w-8 h-8 rounded-md bg-white/10 text-[#FFC928] border border-white/15 flex items-center justify-center shrink-0 font-bold">
                         <Award className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="font-bold text-white block text-xs drop-shadow-sm">Principal Brand Portfolio</span>
-                        <p className="text-gray-200 mt-0.5 font-normal">3M, Norton Saint-Gobain, Esdee Paints, Jotun, Asian Paints PPG</p>
+                        <span className="font-bold text-white block text-xs">Principal Brand Portfolio</span>
+                        <p className="text-slate-300 mt-0.5 font-normal">3M, Norton Saint-Gobain, Esdee Paints, Jotun, Asian Paints PPG</p>
                       </div>
                     </div>
 
                     <div className="py-3 flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-md bg-white/15 backdrop-blur-md text-[#E8D18C] border border-white/20 flex items-center justify-center shrink-0 font-bold shadow">
+                      <div className="w-8 h-8 rounded-md bg-white/10 text-[#FFC928] border border-white/15 flex items-center justify-center shrink-0 font-bold">
                         <Compass className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="font-bold text-white block text-xs drop-shadow-sm">Trade Business Model</span>
-                        <p className="text-gray-200 mt-0.5 font-normal">Technical Consultation, Enquiry-Based Supply, Batch Bulk Rates</p>
+                        <span className="font-bold text-white block text-xs">Trade Business Model</span>
+                        <p className="text-slate-300 mt-0.5 font-normal">Technical Consultation, Enquiry-Based Supply, Batch Bulk Rates</p>
                       </div>
                     </div>
 
                     <div className="py-3 flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-md bg-white/15 backdrop-blur-md text-[#E8D18C] border border-white/20 flex items-center justify-center shrink-0 font-bold shadow">
+                      <div className="w-8 h-8 rounded-md bg-white/10 text-[#FFC928] border border-white/15 flex items-center justify-center shrink-0 font-bold">
                         <Layers className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="font-bold text-white block text-xs drop-shadow-sm">Core Capabilities</span>
-                        <p className="text-gray-200 mt-0.5 font-normal">Automotive 2K Systems, Heavy Anti-Corrosive Epoxies, Spectrophotometer Matching</p>
+                        <span className="font-bold text-white block text-xs">Core Capabilities</span>
+                        <p className="text-slate-300 mt-0.5 font-normal">Automotive 2K Systems, Heavy Anti-Corrosive Epoxies, Spectrophotometer Matching</p>
                       </div>
                     </div>
                   </div>
@@ -196,7 +196,7 @@ export default function AboutUsPage() {
 
                 <Link
                   href="/request-a-quote"
-                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#9333EA] via-[#E8D18C] to-[#9333EA] hover:brightness-110 text-black font-black text-xs uppercase tracking-wider text-center block transition shadow-2xl"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#FFC928] hover:bg-[#E5B21A] text-[#071A2D] font-black text-xs uppercase tracking-wider text-center block transition shadow-lg"
                 >
                   Request a Trade Quotation
                 </Link>
@@ -209,16 +209,16 @@ export default function AboutUsPage() {
         <div className="space-y-10 pt-10 border-t border-gray-200">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
             <div>
-              <span className="text-xs font-bold text-[#3B82F6] tracking-widest uppercase">
+              <span className="text-xs font-bold text-[#1265A8] tracking-widest uppercase">
                 Target Sectors
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14213D] mt-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172B3A] mt-1">
                 Who Relies on Our Paint &amp; Refinish Systems
               </h2>
             </div>
             <Link
               href="/industries-we-serve"
-              className="text-xs font-bold text-[#14213D] hover:text-[#3B82F6] flex items-center gap-1.5 transition"
+              className="text-xs font-bold text-[#1265A8] hover:text-[#071A2D] flex items-center gap-1.5 transition"
             >
               <span>Explore All Industries</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -322,25 +322,25 @@ export default function AboutUsPage() {
         </div>
 
         {/* Section 3: Value Proposition Bar */}
-        <div className="rounded-lg p-8 bg-gradient-to-r from-[#0F2027] via-[#203A43] to-[#2C5364] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="rounded-2xl p-8 bg-[#071A2D] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border-l-4 border-[#FFC928]">
           <div className="space-y-2 text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-bold text-white">
               Need a Custom Formulation or Bulk Trade Quotation?
             </h3>
-            <p className="text-xs sm:text-sm text-gray-300 max-w-xl">
+            <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
               Connect with our technical paint team in Pimpri-Chinchwad for computerized shade matching and direct batch supply rates.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/colour-matching-solutions"
-              className="px-5 py-2.5 rounded bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold uppercase tracking-wider transition"
+              className="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold uppercase tracking-wider transition"
             >
               Shade Matching
             </Link>
             <Link
               href="/request-a-quote"
-              className="px-6 py-2.5 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white text-xs font-extrabold uppercase tracking-wider transition shadow-md"
+              className="px-6 py-2.5 rounded-lg bg-[#FFC928] hover:bg-[#E5B21A] text-[#071A2D] text-xs font-extrabold uppercase tracking-wider transition shadow-md"
             >
               Request Quotation
             </Link>

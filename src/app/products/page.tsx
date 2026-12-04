@@ -1,31 +1,49 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, Suspense } from "react";
 import Link from "next/link";
-import { 
-  Search, 
-  Filter, 
-  RotateCcw, 
-  Layers, 
+import { useSearchParams } from "next/navigation";
+import {
+  Search,
+  Filter,
+  RotateCcw,
+  Layers,
   ChevronRight,
-  ArrowRight
 } from "lucide-react";
-import { TopContactBar } from "@/components/layout/TopContactBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { ProductCard } from "@/components/catalogue/ProductCard";
 import { ComparisonTray } from "@/components/catalogue/ComparisonTray";
-import { INITIAL_PRODUCTS, ProductItem, BRANDS_LIST, CATEGORIES_LIST } from "@/data/catalogue";
+import {
+  INITIAL_PRODUCTS,
+  ProductItem,
+  BRANDS_LIST,
+  CATEGORIES_LIST,
+} from "@/data/catalogue";
 
-export default function ProductsPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedBrand, setSelectedBrand] = useState("all");
-  const [selectedCategory, setSelectedCategory] = useState("all");
+function normalizeCategory(val: string): string {
+  const cleaned = val.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (cleaned === "industrialcoatings") return "industrialpaints";
+  if (cleaned === "polishingcompounds") return "polishingfinishing";
+  return cleaned;
+}
+
+function ProductsInner({
+  initialQuery,
+  initialCategory,
+  initialBrand,
+}: {
+  initialQuery: string;
+  initialCategory: string;
+  initialBrand: string;
+}) {
+  const [searchTerm, setSearchTerm] = useState(initialQuery);
+  const [selectedBrand, setSelectedBrand] = useState(initialBrand);
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [sortBy, setSortBy] = useState("name-asc");
   const [comparedProducts, setComparedProducts] = useState<ProductItem[]>([]);
 
-  // Filter & Search Logic
   const filteredProducts = useMemo(() => {
     return INITIAL_PRODUCTS.filter((prod) => {
       const matchesSearch =
@@ -36,12 +54,12 @@ export default function ProductsPage() {
         prod.category.toLowerCase().includes(searchTerm.toLowerCase());
 
       const matchesBrand =
-        selectedBrand === "all" || prod.brand.toLowerCase() === selectedBrand.toLowerCase();
+        selectedBrand === "all" ||
+        prod.brand.toLowerCase() === selectedBrand.toLowerCase();
 
       const matchesCategory =
         selectedCategory === "all" ||
-        prod.category.toLowerCase().replace(/[^a-z0-9]/g, "") ===
-          selectedCategory.toLowerCase().replace(/[^a-z0-9]/g, "");
+        normalizeCategory(prod.category) === normalizeCategory(selectedCategory);
 
       return matchesSearch && matchesBrand && matchesCategory;
     }).sort((a, b) => {
@@ -73,23 +91,24 @@ export default function ProductsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
-      <TopContactBar />
-      <Header />
-
+    <>
       {/* Breadcrumb Header */}
-      <div className="bg-fluid-banner text-white py-12 px-4 border-b-2 border-[#1F3558]">
+      <div className="bg-fluid-banner text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-2 text-xs text-gray-400 mb-3">
-            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
+          <div className="flex items-center gap-2 text-xs text-slate-300 mb-3">
+            <Link href="/" className="hover:text-[#FFC928] transition">
+              Home
+            </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#3B82F6] font-semibold">Products Catalogue</span>
+            <span className="text-[#FFC928] font-semibold">Products Catalogue</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Product Catalogue & Solutions
+            {selectedCategory !== "all"
+              ? `${selectedCategory} — Product Range`
+              : "Product Catalogue & Coating Systems"}
           </h1>
-          <p className="text-sm text-gray-300 mt-2 max-w-2xl font-light">
-            Browse our complete range of automotive refinishing paints, protective industrial coatings, sanding abrasives, and detailing products. All prices are quotation-based.
+          <p className="text-sm text-slate-200 mt-2 max-w-2xl leading-relaxed">
+            Browse our complete range of automotive refinish paints, industrial protective coatings, decorative finishes, thinners, abrasives, and detailing products.
           </p>
         </div>
       </div>
@@ -99,15 +118,16 @@ export default function ProductsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Sidebar Filters */}
           <aside className="lg:col-span-1 space-y-6">
-            <div className="p-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-6">
-              <div className="flex justify-between items-center pb-4 border-b border-[#E2E8F0]">
-                <h3 className="font-bold text-sm text-[#14213D] flex items-center gap-2">
-                  <Filter className="w-4 h-4 text-[#3B82F6]" />
+            <div className="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-6">
+              <div className="flex justify-between items-center pb-4 border-b border-slate-100">
+                <h3 className="font-bold text-sm text-[#172B3A] flex items-center gap-2">
+                  <Filter className="w-4 h-4 text-[#1265A8]" />
                   Filters
                 </h3>
                 <button
+                  type="button"
                   onClick={handleClearFilters}
-                  className="text-xs text-gray-500 hover:text-black flex items-center gap-1 transition"
+                  className="text-xs text-[#64748B] hover:text-[#071A2D] flex items-center gap-1 transition"
                 >
                   <RotateCcw className="w-3 h-3" /> Reset
                 </button>
@@ -115,7 +135,7 @@ export default function ProductsPage() {
 
               {/* Search filter input */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <label className="text-xs font-bold text-[#172B3A] uppercase tracking-wider">
                   Search
                 </label>
                 <div className="relative">
@@ -124,21 +144,21 @@ export default function ProductsPage() {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Search product name..."
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558] bg-white"
+                    className="w-full pl-9 pr-3 py-2.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-[#1265A8] bg-[#F4F7FA]/50 focus:bg-white"
                   />
-                  <Search className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
+                  <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-2.5" />
                 </div>
               </div>
 
               {/* Brand filter */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <label className="text-xs font-bold text-[#172B3A] uppercase tracking-wider">
                   Brand
                 </label>
                 <select
                   value={selectedBrand}
                   onChange={(e) => setSelectedBrand(e.target.value)}
-                  className="w-full p-2 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558] bg-white"
+                  className="w-full p-2.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-[#1265A8] bg-white"
                 >
                   <option value="all">All Brands</option>
                   {BRANDS_LIST.map((b) => (
@@ -146,18 +166,19 @@ export default function ProductsPage() {
                       {b.name}
                     </option>
                   ))}
+                  <option value="The Colour Galaxy">The Colour Galaxy</option>
                 </select>
               </div>
 
               {/* Category filter */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <label className="text-xs font-bold text-[#172B3A] uppercase tracking-wider">
                   Category
                 </label>
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full p-2 text-xs rounded-lg border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558] bg-white"
+                  className="w-full p-2.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-[#1265A8] bg-white"
                 >
                   <option value="all">All Categories</option>
                   {CATEGORIES_LIST.map((c) => (
@@ -170,17 +191,17 @@ export default function ProductsPage() {
             </div>
 
             {/* Bulk Enquiry Direct Banner */}
-            <div className="p-6 rounded-xl bg-[#14213D] text-white space-y-4 border border-[#2b2b2b]">
-              <h4 className="font-bold text-sm text-[#3B82F6] flex items-center gap-1.5">
+            <div className="p-6 rounded-2xl bg-[#071A2D] text-white space-y-4 border border-[#1265A8]/30 shadow-md">
+              <h4 className="font-bold text-sm text-[#FFC928] flex items-center gap-1.5">
                 <Layers className="w-4 h-4" />
                 Bulk Requirements?
               </h4>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                Looking for regular supply, workshop wholesale, or multi-product requirements? Submit one single bulk enquiry list.
+              <p className="text-xs text-slate-300 leading-relaxed">
+                Looking for regular workshop supply, industrial tenders, or multi-product requirements? Submit one bulk quotation request.
               </p>
               <Link
                 href="/request-a-quote?bulk=true"
-                className="block text-center py-2 px-3 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-bold text-xs uppercase tracking-wider transition"
+                className="block text-center py-2.5 px-3 rounded-lg bg-[#FFC928] hover:bg-[#E5B21A] text-[#071A2D] font-bold text-xs uppercase tracking-wider transition"
               >
                 Submit Bulk Enquiry
               </Link>
@@ -189,18 +210,17 @@ export default function ProductsPage() {
 
           {/* Products Grid Area */}
           <main className="lg:col-span-3 space-y-6">
-            {/* Top Bar Sort and Results Count */}
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pb-4 border-b border-[#E2E8F0]">
-              <span className="text-xs text-gray-500 font-medium">
-                Showing <strong className="text-black">{filteredProducts.length}</strong> products
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pb-4 border-b border-slate-200">
+              <span className="text-xs text-[#64748B] font-medium">
+                Showing <strong className="text-[#172B3A]">{filteredProducts.length}</strong> products
               </span>
 
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-gray-500 font-medium">Sort By:</span>
+                <span className="text-[#64748B] font-medium">Sort By:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="p-1.5 rounded border border-[#D1D5DB] focus:outline-none focus:border-[#1F3558] bg-white text-xs font-semibold"
+                  className="p-2 rounded-lg border border-slate-300 focus:outline-none focus:border-[#1265A8] bg-white text-xs font-semibold text-[#172B3A]"
                 >
                   <option value="name-asc">Product Name (A - Z)</option>
                   <option value="name-desc">Product Name (Z - A)</option>
@@ -208,7 +228,6 @@ export default function ProductsPage() {
               </div>
             </div>
 
-            {/* Grid */}
             {filteredProducts.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                 {filteredProducts.map((prod) => (
@@ -221,14 +240,17 @@ export default function ProductsPage() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-16 px-4 border border-dashed border-gray-300 rounded-xl space-y-4">
-                <p className="text-base font-bold text-gray-700">No products match your criteria</p>
-                <p className="text-xs text-gray-500">
-                  Try adjusting or clearing your filters to see more results.
+              <div className="text-center py-16 px-4 border border-dashed border-slate-300 rounded-2xl bg-white space-y-4">
+                <p className="text-base font-bold text-[#172B3A]">
+                  No products match your criteria
+                </p>
+                <p className="text-xs text-[#64748B]">
+                  Try adjusting or clearing your filters to see all available systems.
                 </p>
                 <button
+                  type="button"
                   onClick={handleClearFilters}
-                  className="px-4 py-2 rounded bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white font-bold text-xs uppercase"
+                  className="px-5 py-2.5 rounded-lg bg-[#071A2D] text-[#FFC928] font-bold text-xs uppercase tracking-wider hover:bg-[#0B2239] transition"
                 >
                   Reset Filters
                 </button>
@@ -238,13 +260,48 @@ export default function ProductsPage() {
         </div>
       </div>
 
-      <Footer />
-      <FloatingWhatsApp />
       <ComparisonTray
         items={comparedProducts}
-        onRemove={(id) => setComparedProducts((prev) => prev.filter((p) => p.id !== id))}
+        onRemove={(id) =>
+          setComparedProducts((prev) => prev.filter((p) => p.id !== id))
+        }
         onClear={() => setComparedProducts([])}
       />
+    </>
+  );
+}
+
+function ProductsContent() {
+  const searchParams = useSearchParams();
+  const initialQuery = searchParams.get("q") || "";
+  const initialCategory = searchParams.get("category") || "all";
+  const initialBrand = searchParams.get("brand") || "all";
+
+  return (
+    <ProductsInner
+      key={searchParams.toString()}
+      initialQuery={initialQuery}
+      initialCategory={initialCategory}
+      initialBrand={initialBrand}
+    />
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F4F7FA] text-[#172B3A]">
+      <Header />
+      <Suspense
+        fallback={
+          <div className="flex-1 flex items-center justify-center py-24 text-sm text-[#64748B]">
+            Loading product catalogue...
+          </div>
+        }
+      >
+        <ProductsContent />
+      </Suspense>
+      <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }

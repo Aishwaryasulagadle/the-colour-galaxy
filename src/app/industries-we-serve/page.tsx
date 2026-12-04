@@ -87,19 +87,19 @@ export default function IndustriesWeServePage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
+    <div className="min-h-screen flex flex-col bg-[#F4F7FA] text-[#172B3A]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
+            <Link href="/" className="hover:text-[#FFC928] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#3B82F6] font-semibold">Industries We Serve</span>
+            <span className="text-[#FFC928] font-semibold">Industries We Serve</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#0B2239] border border-[#FFC928]/40 text-[#FFC928] text-xs font-bold tracking-wider uppercase">
             Sector-Specific Solutions
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -119,14 +119,14 @@ export default function IndustriesWeServePage() {
             return (
               <div
                 key={ind.id}
-                className="rounded-2xl border border-[#E2E8F0] bg-white hover:border-[#1F3558] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+                className="rounded-2xl border border-[#E2E8F0] bg-white hover:border-[#1265A8] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
               >
                 <div className="p-8 space-y-4">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white flex items-center justify-center font-bold shadow-md group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-xl bg-[#071A2D] text-[#FFC928] flex items-center justify-center font-bold shadow-md group-hover:scale-105 transition-transform">
                     <Icon className="w-6 h-6" />
                   </div>
 
-                  <h2 className="text-lg font-extrabold text-[#14213D] group-hover:text-[#14213D] transition">
+                  <h2 className="text-lg font-extrabold text-[#172B3A] group-hover:text-[#172B3A] transition">
                     {ind.title}
                   </h2>
 
@@ -142,7 +142,7 @@ export default function IndustriesWeServePage() {
                       <ul className="space-y-1 text-xs text-gray-500">
                         {ind.challenges.map((c, i) => (
                           <li key={i} className="flex items-center gap-1.5">
-                            <span className="w-1 h-1 rounded-full bg-[#9333EA]" />
+                            <span className="w-1 h-1 rounded-full bg-[#1265A8]" />
                             <span>{c}</span>
                           </li>
                         ))}
@@ -173,10 +173,10 @@ export default function IndustriesWeServePage() {
                   </div>
                 </div>
 
-                <div className="p-6 bg-[#F8FAFC] border-t border-gray-100">
+                <div className="p-6 bg-[#F4F7FA] border-t border-gray-100">
                   <Link
                     href={`/request-a-quote?industry=${encodeURIComponent(ind.title)}`}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#14213D] hover:bg-black text-[#3B82F6] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm group-hover:bg-[#9333EA] group-hover:text-black flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-xl bg-[#071A2D] hover:bg-[#FFC928] text-[#FFC928] hover:text-[#071A2D] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm group-hover:bg-[#FFC928] group-hover:text-[#071A2D] flex items-center justify-center gap-2"
                   >
                     Request Industry Quotation <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -187,7 +187,7 @@ export default function IndustriesWeServePage() {
         </div>
 
         {/* Corporate Callout */}
-        <div className="p-10 rounded-2xl bg-[#14213D] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#1F3558] shadow-xl">
+        <div className="p-10 rounded-2xl bg-[#071A2D] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#FFC928] shadow-xl">
           <div>
             <h3 className="text-xl font-bold text-white">Require an On-Site Technical Evaluation?</h3>
             <p className="text-xs text-gray-300 mt-1 max-w-xl">
@@ -196,7 +196,7 @@ export default function IndustriesWeServePage() {
           </div>
           <Link
             href="/contact-us"
-            className="px-6 py-3.5 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-extrabold text-xs uppercase tracking-wider transition shadow-md shrink-0"
+            className="px-6 py-3.5 rounded bg-[#FFC928] hover:bg-[#E5B21A] text-[#071A2D] font-extrabold text-xs uppercase tracking-wider transition shadow-md shrink-0"
           >
             Contact Technical Team
           </Link>

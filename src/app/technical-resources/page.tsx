@@ -72,19 +72,19 @@ export default function TechnicalResourcesPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
+    <div className="min-h-screen flex flex-col bg-[#F4F7FA] text-[#172B3A]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
+            <Link href="/" className="hover:text-[#FFC928] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#3B82F6] font-semibold">Technical Resources</span>
+            <span className="text-[#FFC928] font-semibold">Technical Resources</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#0B2239] border border-[#FFC928]/40 text-[#FFC928] text-xs font-bold tracking-wider uppercase">
             Downloadable Catalogues
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -102,11 +102,11 @@ export default function TechnicalResourcesPage() {
           {catalogues.map((cat, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-[#E2E8F0] bg-white hover:border-[#1F3558] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+              className="rounded-2xl border border-[#E2E8F0] bg-white hover:border-[#1265A8] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
             >
               <div className="p-8 space-y-4">
                 <div className="flex justify-between items-center">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-[#14213D] to-[#9333EA] text-white flex items-center justify-center font-bold shadow-md group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 rounded-xl bg-[#071A2D] text-[#FFC928] flex items-center justify-center font-bold shadow-md group-hover:scale-105 transition-transform">
                     <FileText className="w-6 h-6" />
                   </div>
                   <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider bg-[#F1F5F9] px-2.5 py-1 rounded border border-gray-200">
@@ -114,11 +114,11 @@ export default function TechnicalResourcesPage() {
                   </span>
                 </div>
 
-                <span className="text-xs font-bold text-[#3B82F6] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[#1265A8] uppercase tracking-wider block">
                   {cat.category}
                 </span>
 
-                <h2 className="text-lg font-extrabold text-[#14213D] group-hover:text-[#14213D] transition">
+                <h2 className="text-lg font-extrabold text-[#172B3A] group-hover:text-[#172B3A] transition">
                   {cat.title}
                 </h2>
 
@@ -127,10 +127,10 @@ export default function TechnicalResourcesPage() {
                 </p>
               </div>
 
-              <div className="p-6 bg-[#F8FAFC] border-t border-gray-100">
+              <div className="p-6 bg-[#F4F7FA] border-t border-gray-100">
                 <Link
                   href="/request-a-quote?resource=true"
-                  className="w-full py-3 px-4 rounded-xl bg-[#14213D] hover:bg-black text-[#3B82F6] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm group-hover:bg-[#9333EA] group-hover:text-black flex items-center justify-center gap-2"
+                  className="w-full py-3 px-4 rounded-xl bg-[#071A2D] hover:bg-[#FFC928] text-[#FFC928] hover:text-[#071A2D] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm group-hover:bg-[#FFC928] group-hover:text-[#071A2D] flex items-center justify-center gap-2"
                 >
                   <Download className="w-4 h-4" />
                   {cat.actionLabel}
@@ -141,9 +141,9 @@ export default function TechnicalResourcesPage() {
         </div>
 
         {/* Future Scope Notice (Document 03 & 04 Compliance) */}
-        <div className="p-6 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-gray-600 space-y-2">
+        <div className="p-6 rounded-xl bg-[#F4F7FA] border border-[#E2E8F0] text-xs text-gray-600 space-y-2">
           <div className="flex items-center gap-2 font-semibold text-gray-800">
-            <FileCheck2 className="w-4 h-4 text-[#3B82F6]" />
+            <FileCheck2 className="w-4 h-4 text-[#1265A8]" />
             Technical Data Sheets (TDS) & Material Safety Data Sheets (MSDS)
           </div>
           <p>

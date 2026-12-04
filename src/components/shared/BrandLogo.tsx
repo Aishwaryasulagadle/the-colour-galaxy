@@ -10,32 +10,28 @@ interface LogoProps {
 
 /**
  * Official Brand Logo for The Colour Galaxy
- * Uses /assets/logo/TCG_Logo.png (transparent) with fallback to /assets/logo/TCG_Logo.jpg
+ * Renders /assets/logo/TCG_Logo.png directly without an enclosing box.
  */
-export function BrandLogo({ 
-  className = "h-12 w-auto", 
-  width = 150, 
-  height = 66,
-  variant = "header" 
+export function BrandLogo({
+  className = "h-14 sm:h-16 w-auto",
+  width = 220,
+  height = 88,
+  variant = "header",
 }: LogoProps) {
   return (
-    <div className={`relative flex items-center ${className}`}>
+    <div className={`relative inline-flex items-center ${className}`}>
       <Image
         src="/assets/logo/TCG_Logo.png"
         alt="The Colour Galaxy Official Logo"
         width={width}
         height={height}
         priority={variant === "header"}
-        className="object-contain h-full w-auto max-h-14 brightness-105"
+        className="object-contain h-full w-auto brightness-110 drop-shadow-[0_2px_8px_rgba(255,255,255,0.16)]"
       />
     </div>
   );
 }
 
-/**
- * Bespoke Spray Gun & Atomizer Icon
- * Custom icon for Automotive Refinish and Bodyshops
- */
 export function SprayGunIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -50,10 +46,6 @@ export function SprayGunIcon({ className = "w-6 h-6" }: { className?: string }) 
   );
 }
 
-/**
- * Bespoke Dual-Action Sanding Disc Icon
- * Custom icon for Abrasives & Sanding
- */
 export function SandingDiscIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -71,10 +63,6 @@ export function SandingDiscIcon({ className = "w-6 h-6" }: { className?: string 
   );
 }
 
-/**
- * Bespoke Spectrophotometer & Shade Prism Icon
- * Custom icon for Colour Matching Solutions
- */
 export function SpectroShadeIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -89,10 +77,6 @@ export function SpectroShadeIcon({ className = "w-6 h-6" }: { className?: string
   );
 }
 
-/**
- * Bespoke Heavy Machinery & Anti-Corrosion Shield Icon
- * Custom icon for Industrial Coatings
- */
 export function IndustrialShieldIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -104,10 +88,6 @@ export function IndustrialShieldIcon({ className = "w-6 h-6" }: { className?: st
   );
 }
 
-/**
- * Bespoke Rotary Buffing & Optical Mirror Gloss Icon
- * Custom icon for Polishing & Detailing
- */
 export function RotaryBufferIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>

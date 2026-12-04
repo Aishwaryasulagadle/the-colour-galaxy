@@ -16,20 +16,20 @@ export default function AutomotivePaintsPage() {
   const products = INITIAL_PRODUCTS.filter((p) => p.category === "Automotive Paints" || p.category === "Automotive Refinish");
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
+    <div className="min-h-screen flex flex-col bg-[#F4F7FA] text-[#172B3A]">
       <TopContactBar />
       <Header />
 
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
+            <Link href="/" className="hover:text-[#FFC928] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/products" className="hover:text-[#3B82F6] transition">Products</Link>
+            <Link href="/products" className="hover:text-[#FFC928] transition">Products</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#3B82F6] font-semibold">Automotive Paints</span>
+            <span className="text-[#FFC928] font-semibold">Automotive Paints</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
+          <span className="inline-block px-3 py-1 rounded bg-[#0B2239] border border-[#FFC928]/40 text-[#FFC928] text-xs font-bold tracking-wider uppercase">
             Refinish Systems
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -47,10 +47,10 @@ export default function AutomotivePaintsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 divide-y md:divide-y-0 md:divide-x divide-gray-200">
             {/* Feature 01 */}
             <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#3B82F6]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1265A8]">
                 01 · Clearcoat
               </span>
-              <h3 className="text-xl font-extrabold text-[#14213D] tracking-tight">
+              <h3 className="text-xl font-extrabold text-[#172B3A] tracking-tight">
                 High Solids Clearcoats
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed font-light">
@@ -60,10 +60,10 @@ export default function AutomotivePaintsPage() {
 
             {/* Feature 02 */}
             <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#3B82F6]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1265A8]">
                 02 · Formulation
               </span>
-              <h3 className="text-xl font-extrabold text-[#14213D] tracking-tight">
+              <h3 className="text-xl font-extrabold text-[#172B3A] tracking-tight">
                 OEM Basecoats
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed font-light">
@@ -73,10 +73,10 @@ export default function AutomotivePaintsPage() {
 
             {/* Feature 03 */}
             <div className="pt-6 md:pt-0 md:px-6 first:pl-0 last:pr-0 space-y-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#3B82F6]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#1265A8]">
                 03 · Undercoat
               </span>
-              <h3 className="text-xl font-extrabold text-[#14213D] tracking-tight">
+              <h3 className="text-xl font-extrabold text-[#172B3A] tracking-tight">
                 High-Build Surfacers
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed font-light">
@@ -88,8 +88,8 @@ export default function AutomotivePaintsPage() {
 
         <div>
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-extrabold text-[#14213D]">Available Products in this Category</h2>
-            <Link href="/products" className="text-xs font-bold text-[#3B82F6] hover:underline flex items-center gap-1">
+            <h2 className="text-xl font-extrabold text-[#172B3A]">Available Products in this Category</h2>
+            <Link href="/products" className="text-xs font-bold text-[#1265A8] hover:underline flex items-center gap-1">
               View All Catalogue <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -100,12 +100,12 @@ export default function AutomotivePaintsPage() {
           </div>
         </div>
 
-        <div className="p-8 rounded-2xl bg-[#14213D] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#1F3558]">
+        <div className="p-8 rounded-2xl bg-[#071A2D] text-white flex flex-col sm:flex-row justify-between items-center gap-6 border-l-4 border-[#FFC928]">
           <div>
             <h3 className="text-lg font-bold">Need Bulk Automotive Paint Supply?</h3>
             <p className="text-xs text-gray-300 mt-1">Get custom trade rates and delivery schedules for your body shop.</p>
           </div>
-          <Link href="/request-a-quote?category=Automotive+Paints" className="px-6 py-3 rounded bg-[#9333EA] hover:from-[#9333EA] hover:to-[#EC4899] text-white font-extrabold text-xs uppercase tracking-wider transition shrink-0">
+          <Link href="/request-a-quote?category=Automotive+Paints" className="px-6 py-3 rounded bg-[#FFC928] hover:bg-[#E5B21A] text-[#071A2D] font-extrabold text-xs uppercase tracking-wider transition shrink-0">
             Request Quotation
           </Link>
         </div>

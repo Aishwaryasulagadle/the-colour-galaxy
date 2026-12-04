@@ -14,25 +14,25 @@ export const metadata = {
 
 export default function BrandsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#14213D]">
+    <div className="min-h-screen flex flex-col bg-[#F4F7FA] text-[#172B3A]">
       <TopContactBar />
       <Header />
 
       {/* Hero Banner */}
-      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#1F3558]">
+      <section className="bg-fluid-banner text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto space-y-4">
-          <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-[#3B82F6] transition">Home</Link>
+          <div className="flex items-center gap-2 text-xs text-slate-300">
+            <Link href="/" className="hover:text-[#FFC928] transition">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#3B82F6] font-semibold">Brands</span>
+            <span className="text-[#FFC928] font-semibold">Brands</span>
           </div>
-          <span className="inline-block px-3 py-1 rounded bg-[#9333EA]/20 border border-[#1F3558] text-[#3B82F6] text-xs font-bold tracking-wider uppercase">
-            Brand Directory
+          <span className="inline-block px-3 py-1 rounded-full bg-[#0B2239] border border-[#FFC928]/40 text-[#FFC928] text-xs font-bold tracking-wider uppercase">
+            Authorized Brand Directory
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
             Our Brand Portfolio
           </h1>
-          <p className="text-base sm:text-lg text-gray-300 max-w-3xl font-light leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-200 max-w-3xl font-light leading-relaxed">
             We partner with industry-leading manufacturers to supply 100% genuine automotive refinishing, heavy-duty industrial coatings, and professional surface sanding abrasives.
           </p>
         </div>
@@ -73,7 +73,7 @@ export default function BrandsPage() {
                   <div className="pt-2">
                     <Link
                       href={`/brands/${brand.slug}`}
-                      className="w-full py-3 px-4 rounded-xl bg-[#14213D] hover:bg-black text-[#3B82F6] font-bold text-xs uppercase tracking-wider text-center block transition shadow-sm flex items-center justify-center gap-2 group-hover:bg-[#9333EA] group-hover:text-black"
+                      className="w-full py-3 px-4 rounded-xl bg-[#071A2D] hover:bg-[#FFC928] text-[#FFC928] hover:text-[#071A2D] font-bold text-xs uppercase tracking-wider text-center transition shadow-sm flex items-center justify-center gap-2"
                     >
                       View {brand.name} Products <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
@@ -85,9 +85,9 @@ export default function BrandsPage() {
         </div>
 
         {/* Verification Note (Document 02 & Document 04 Compliance) */}
-        <div className="p-6 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-gray-600 space-y-2">
-          <div className="flex items-center gap-2 font-semibold text-gray-800">
-            <ShieldCheck className="w-4 h-4 text-[#3B82F6]" />
+        <div className="p-6 rounded-xl bg-white border border-slate-200 text-xs text-[#64748B] space-y-2">
+          <div className="flex items-center gap-2 font-bold text-[#172B3A]">
+            <ShieldCheck className="w-4 h-4 text-[#1265A8]" />
             Brand Authenticity & Verification
           </div>
           <p>
